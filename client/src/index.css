@@ -293,17 +293,17 @@ input {
 }
 
 /* (2026-07-13) Shifted dark navy hero gradient further right, was 32%/50%/68% */
-/* (2026-07-13) Softened hero scrim across left half so building shows through */
+/* (2026-07-13) Smoothed hero gradient transition (38% to 74%) to remove hard edge */
 .hero-scrim {
   position: absolute;
   inset: 0;
   background: linear-gradient(
     90deg,
-    rgba(3, 14, 30, 0.86) 0%,
-    rgba(5, 20, 44, 0.7) 34%,
-    rgba(6, 26, 56, 0.34) 54%,
-    rgba(6, 26, 56, 0.08) 70%,
-    rgba(6, 26, 56, 0) 84%
+    rgba(3, 14, 30, 0.92) 0%,
+    rgba(5, 20, 44, 0.84) 38%,
+    rgba(6, 26, 56, 0.52) 52%,
+    rgba(6, 26, 56, 0.18) 64%,
+    rgba(6, 26, 56, 0) 74%
   );
 }
 
@@ -344,9 +344,19 @@ input {
   text-shadow: 0 2px 18px rgba(4, 24, 58, 0.35);
 }
 
+/* (2026-07-13) Scaled Lifestyle Mall of the North 10% smaller than main title */
+.hero-subhead {
+  font-size: 0.9em;
+}
+
 /* (2026-07-13) Highlighted Commercial Hub in Centrum logo green, was white */
 .hero-accent {
   color: #62c943;
+}
+
+/* (2026-07-13) Scaled hero tagline 10% smaller, was 100% h1 size */
+.hero-tagline-scaled {
+  font-size: 0.9em;
 }
 
 .hero-subtitle {

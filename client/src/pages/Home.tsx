@@ -1074,11 +1074,13 @@ export default function Home() {
                 <MapPin size={14} />
                 <span>TAYTAYAN, BOGO CITY, CEBU</span>
               </div>
-              {/* (2026-07-13) Updated hero headline & subtitle to Lifestyle Mall of the North */}
+              {/* (2026-07-13) Scaled Lifestyle Mall of the North to 90% size, was 100% */}
               <h1>
-                The<br />
-                <span className="hero-accent">Lifestyle Mall</span><br />
-                of the North
+                BOGO CITY CENTRUM<br />
+                <span className="hero-subhead">
+                  <span className="hero-accent">The Lifestyle Mall</span><br />
+                  of the North
+                </span>
               </h1>
               <p className="hero-subtitle">
                 A growing destination for shopping, healthcare, banking, and everyday essentials in Northern Cebu.
