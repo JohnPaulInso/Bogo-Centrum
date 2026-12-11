@@ -59,73 +59,92 @@ type Filter =
   | "Retail & Wellness"
   | "Available Slots";
 
-// (2026-07-13) Updated real tenant roster and exact 4-floor unit map, was mock 6-lot layout
+// (2026-07-13) Wired user-uploaded official logos for Sun Savings, Katipunan, NorthMed, AI Dental & Play Planet
 const brandLogos: Record<string, string> = {
   "7-Eleven": "./images/logos/7-eleven.png",
   "Rose Pharmacy": "./images/logos/rose-pharmacy.webp",
   "MR.DIY": "./images/logos/mr-diy.png",
   LandBank: "./images/logos/landbank.svg",
   "Palawan Pawnshop": "./images/logos/palawan-pawnshop.png",
-  "Sun Savings": "./images/logos/sun-savings.png",
+  "Sun Savings": "./images/logos/sun-savings.png?v=2",
   "Nuat Thai": "./images/logos/nuat-thai.png",
   AFPSLAI: "./images/logos/afpslai.png",
   "LCTC Foundation, Inc.": "./images/logos/lctc-foundation.png",
   "Robinsons Supermarket": "./images/logos/robinsons-supermarket.webp",
+  Proweaver: "./images/logos/proweaver.png",
+  Asialink: "./images/logos/asialink.png",
+  "Katipunan Bank": "./images/logos/katipunan-bank.png?v=2",
+  "Celebrity Optical": "./images/logos/celebrity-optical.png",
+  "Northmed Clinic": "./images/logos/northmed.png",
+  "Northmed Renal Dialysis Center": "./images/logos/northmed.png",
+  "AI Dental Clinic": "./images/logos/ai-dental.png",
+  "P-Planet Play House": "./images/logos/play-planet.png",
+  "The Studio": "./images/logos/the-studio.svg",
+  "Bogo City Centrum Office": "./favicon.png",
 };
 
-// (2026-07-13) Updated lot IDs to official BCC1/BCC2 codes, was A/B codes
+// (2026-07-13) Synced carousel logos with new official tenant uploads
 const carouselBrands = [
   { name: "7-Eleven", logo: "./images/logos/7-eleven.png", lotId: "BCC1 GF-01" },
   { name: "Rose Pharmacy", logo: "./images/logos/rose-pharmacy.webp", lotId: "BCC1 GF-04" },
+  { name: "Celebrity Optical", logo: "./images/logos/celebrity-optical.png", lotId: "BCC1 GF-06" },
   { name: "MR.DIY", logo: "./images/logos/mr-diy.png", lotId: "BCC1 SF-01" },
   { name: "Robinsons Supermarket", logo: "./images/logos/robinsons-supermarket.webp", lotId: "BCC2 GF-01" },
-  { name: "LandBank", logo: "./images/logos/landbank.svg", lotId: "BCC1 GF-09" },
-  { name: "Palawan Pawnshop", logo: "./images/logos/palawan-pawnshop.png", lotId: "BCC1 GF-08" },
-  { name: "Sun Savings", logo: "./images/logos/sun-savings.png", lotId: "BCC2 GF-06" },
-  { name: "AFPSLAI", logo: "./images/logos/afpslai.png", lotId: "BCC1 SF-09" },
-  { name: "Nuat Thai", logo: "./images/logos/nuat-thai.png", lotId: "BCC1 SF-10" },
-  { name: "LCTC Foundation, Inc.", logo: "./images/logos/lctc-foundation.png", lotId: "BCC1 SF-11" },
+  { name: "LandBank", logo: "./images/logos/landbank.svg", lotId: "BCC1 GF-14" },
+  { name: "Palawan Pawnshop", logo: "./images/logos/palawan-pawnshop.png", lotId: "BCC1 GF-12" },
+  { name: "Northmed Renal Dialysis Center", logo: "./images/logos/northmed.png", lotId: "BCC1 GF-09" },
+  { name: "Sun Savings", logo: "./images/logos/sun-savings.png?v=2", lotId: "BCC2 GF-06" },
+  { name: "Katipunan Bank", logo: "./images/logos/katipunan-bank.png?v=2", lotId: "BCC1 SF-08" },
+  { name: "Proweaver", logo: "./images/logos/proweaver.png", lotId: "BCC1 SF-07" },
+  { name: "AI Dental Clinic", logo: "./images/logos/ai-dental.png", lotId: "BCC1 SF-10" },
+  { name: "Asialink", logo: "./images/logos/asialink.png", lotId: "BCC1 SF-15" },
+  { name: "Nuat Thai", logo: "./images/logos/nuat-thai.png", lotId: "BCC1 SF-14" },
+  { name: "P-Planet Play House", logo: "./images/logos/play-planet.png", lotId: "BCC1 SF-16" },
 ];
 
-// (2026-07-13) Added Proweaver & Katipunan Bank from official tenant directory sheet
+// (2026-07-13) Exact 19-col Building 1 2F layout matching user walkthrough & CR@7/19
 const seedLots: Lot[] = [
-  // Building 1 — 2nd Floor (17 cols: MR.DIY 5U + SF-06 1U + CR@7 + Proweaver 2U + AI Dental 1U + AFPSLAI 1U + Nuat Thai 1U + Asialink 1U + LCTC 1U + P-Planet 1U + SF-12 1U + CR@17)
+  // Building 1 — 2nd Floor (19 cols: MR.DIY 5U + Vacant 1U + CR@7 + Proweaver 2U + Katipunan Bank 1U + Vacant 1U + AI Dental 1U + Vacant 1U + Vacant 1U + Nuat Thai 1U + Asialink 1U + Play Planet 1U + Centrum Office 1U + CR@19)
   { id: "BCC1 SF-01", building: "Building 1", floor: "Second Floor", brand: "MR.DIY", category: "Home Improvement & Variety", area: 362, units: 5, status: "occupied", badge: "MR", tone: "yellow", logo: brandLogos["MR.DIY"] },
   { id: "BCC1 SF-06", building: "Building 1", floor: "Second Floor", brand: "Available Unit", category: "Office / Retail", area: 72.4, units: 1, status: "available", badge: "+", tone: "green" },
   { id: "CR-1-2F-1", building: "Building 1", floor: "Second Floor", brand: "CR & Stairs", category: "Common Facility", area: 0, units: 1, status: "occupied", badge: "CR", tone: "blue", isUtility: true },
-  { id: "BCC1 SF-07", building: "Building 1", floor: "Second Floor", brand: "Proweaver", category: "BPO & Web Design Office", area: 138.68, units: 2, status: "occupied", badge: "PW", tone: "blue" },
-  { id: "BCC1 SF-08", building: "Building 1", floor: "Second Floor", brand: "AI Dental Clinic", category: "Dental & Oral Care Clinic", area: 65, units: 1, status: "occupied", badge: "AD", tone: "teal" },
-  { id: "BCC1 SF-09", building: "Building 1", floor: "Second Floor", brand: "AFPSLAI", category: "Financial & Savings Association", area: 62, units: 1, status: "occupied", badge: "AF", tone: "teal", logo: brandLogos["AFPSLAI"] },
-  { id: "BCC1 SF-10", building: "Building 1", floor: "Second Floor", brand: "Nuat Thai", category: "Foot & Body Massage Wellness", area: 56, units: 1, status: "occupied", badge: "NT", tone: "teal", logo: brandLogos["Nuat Thai"] },
-  { id: "BCC1 SF-10B", building: "Building 1", floor: "Second Floor", brand: "Asialink", category: "Finance & Lending Office", area: 54, units: 1, status: "occupied", badge: "AL", tone: "blue" },
-  { id: "BCC1 SF-11", building: "Building 1", floor: "Second Floor", brand: "LCTC Foundation, Inc.", category: "Community & Education", area: 52, units: 1, status: "occupied", badge: "LC", tone: "blue", logo: brandLogos["LCTC Foundation, Inc."] },
-  { id: "BCC1 SF-11B", building: "Building 1", floor: "Second Floor", brand: "P-Planet Play House", category: "Family Indoor Playground", area: 60, units: 1, status: "occupied", badge: "PP", tone: "green" },
+  { id: "BCC1 SF-07", building: "Building 1", floor: "Second Floor", brand: "Proweaver", category: "BPO & Web Design Office", area: 138.68, units: 2, status: "occupied", badge: "PW", tone: "blue", logo: brandLogos["Proweaver"] },
+  { id: "BCC1 SF-08", building: "Building 1", floor: "Second Floor", brand: "Katipunan Bank", category: "Banking & Financial Services", area: 65, units: 1, status: "occupied", badge: "KB", tone: "blue", logo: brandLogos["Katipunan Bank"] },
+  // (2026-07-13) Marked SF-09 and SF-11 as yellow reserved units, was available
+  { id: "BCC1 SF-09", building: "Building 1", floor: "Second Floor", brand: "Reserved", category: "Reserved Unit", area: 65, units: 1, status: "reserved", badge: "R", tone: "amber" },
+  { id: "BCC1 SF-10", building: "Building 1", floor: "Second Floor", brand: "AI Dental Clinic", category: "Dental & Oral Care Clinic", area: 65, units: 1, status: "occupied", badge: "AD", tone: "teal", logo: brandLogos["AI Dental Clinic"] },
+  { id: "BCC1 SF-11", building: "Building 1", floor: "Second Floor", brand: "Reserved", category: "Reserved Unit", area: 60, units: 1, status: "reserved", badge: "R", tone: "amber" },
   { id: "BCC1 SF-12", building: "Building 1", floor: "Second Floor", brand: "Available Unit", category: "Office / Wellness", area: 47.12, units: 1, status: "available", badge: "+", tone: "green" },
+  { id: "BCC1 SF-14", building: "Building 1", floor: "Second Floor", brand: "Nuat Thai", category: "Foot & Body Massage Wellness", area: 56, units: 1, status: "occupied", badge: "NT", tone: "teal", logo: brandLogos["Nuat Thai"] },
+  { id: "BCC1 SF-15", building: "Building 1", floor: "Second Floor", brand: "Asialink", category: "Finance & Lending Office", area: 54, units: 1, status: "occupied", badge: "AL", tone: "blue", logo: brandLogos["Asialink"] },
+  { id: "BCC1 SF-16", building: "Building 1", floor: "Second Floor", brand: "P-Planet Play House", category: "Family Indoor Playground", area: 60, units: 1, status: "occupied", badge: "PP", tone: "green", logo: brandLogos["P-Planet Play House"] },
+  { id: "BCC1 SF-17", building: "Building 1", floor: "Second Floor", brand: "Bogo City Centrum Office", category: "Building Admin & Leasing", area: 55, units: 1, status: "occupied", badge: "BC", tone: "blue", logo: brandLogos["Bogo City Centrum Office"] },
   { id: "CR-1-2F-2", building: "Building 1", floor: "Second Floor", brand: "CR & Stairs", category: "Common Facility", area: 0, units: 1, status: "occupied", badge: "CR", tone: "blue", isUtility: true },
 
-  // Building 1 — 1st Floor / Ground Floor (17 cols: 7-11 2U + GF-03 1U + Rose 2U + Celebrity Optical 1U + CR@7 + GF-07 1U + Palawan 1U + Northmed 3U + LandBank 4U + CR@17)
+  // Building 1 — 1st Floor / Ground Floor (19 cols: 7-11 2U + Vacant 1U + Rose 2U + Celebrity Optical 1U + CR@7 + Vacant 1U + Northmed Clinic 1U + Northmed Dialysis 3U + Palawan 1U + Vacant 1U + LandBank 4U + CR@19)
   { id: "BCC1 GF-01", building: "Building 1", floor: "Ground Floor", brand: "7-Eleven", category: "Convenience Store", area: 138.68, units: 2, status: "occupied", badge: "7", tone: "red", logo: brandLogos["7-Eleven"] },
   { id: "BCC1 GF-03", building: "Building 1", floor: "Ground Floor", brand: "Available Unit", category: "Retail / F&B", area: 95.54, units: 1, status: "available", badge: "+", tone: "green" },
   { id: "BCC1 GF-04", building: "Building 1", floor: "Ground Floor", brand: "Rose Pharmacy", category: "Pharmacy & Health", area: 138.68, units: 2, status: "occupied", badge: "R", tone: "rose", logo: brandLogos["Rose Pharmacy"] },
-  { id: "BCC1 GF-06", building: "Building 1", floor: "Ground Floor", brand: "Celebrity Optical", category: "Eyewear & Eye Care Clinic", area: 69.34, units: 1, status: "occupied", badge: "CO", tone: "teal" },
+  { id: "BCC1 GF-06", building: "Building 1", floor: "Ground Floor", brand: "Celebrity Optical", category: "Eyewear & Eye Care Clinic", area: 69.34, units: 1, status: "occupied", badge: "CO", tone: "teal", logo: brandLogos["Celebrity Optical"] },
   { id: "CR-1-1F-1", building: "Building 1", floor: "Ground Floor", brand: "CR & Stairs", category: "Common Facility", area: 0, units: 1, status: "occupied", badge: "CR", tone: "blue", isUtility: true },
   { id: "BCC1 GF-07", building: "Building 1", floor: "Ground Floor", brand: "Available Unit", category: "Retail / Services", area: 69.34, units: 1, status: "available", badge: "+", tone: "green" },
-  { id: "BCC1 GF-08", building: "Building 1", floor: "Ground Floor", brand: "Palawan Pawnshop", category: "Remittance, Pawn & Money Transfer", area: 69.34, units: 1, status: "occupied", badge: "P", tone: "yellow", logo: brandLogos["Palawan Pawnshop"] },
-  { id: "BCC1 GF-08B", building: "Building 1", floor: "Ground Floor", brand: "Northmed", category: "Renal Dialysis & Medical Care", area: 208.02, units: 3, status: "occupied", badge: "NM", tone: "teal" },
-  { id: "BCC1 GF-09", building: "Building 1", floor: "Ground Floor", brand: "LandBank", category: "Banking & Financial Services", area: 208.02, units: 4, status: "occupied", badge: "LB", tone: "blue", logo: brandLogos["LandBank"] },
+  { id: "BCC1 GF-08", building: "Building 1", floor: "Ground Floor", brand: "Northmed Clinic", category: "Medical & Outpatient Clinic", area: 69.34, units: 1, status: "occupied", badge: "NC", tone: "teal", logo: brandLogos["Northmed Clinic"] },
+  { id: "BCC1 GF-09", building: "Building 1", floor: "Ground Floor", brand: "Northmed Renal Dialysis Center", category: "Renal Dialysis & Medical Care", area: 208.02, units: 3, status: "occupied", badge: "NM", tone: "teal", logo: brandLogos["Northmed Renal Dialysis Center"] },
+  { id: "BCC1 GF-12", building: "Building 1", floor: "Ground Floor", brand: "Palawan Pawnshop", category: "Remittance, Pawn & Money Transfer", area: 69.34, units: 1, status: "occupied", badge: "P", tone: "yellow", logo: brandLogos["Palawan Pawnshop"] },
+  // (2026-07-13) Marked GF-13 as reserved yellow unit (no tenant yet), was available
+  { id: "BCC1 GF-13", building: "Building 1", floor: "Ground Floor", brand: "Reserved", category: "Reserved Unit", area: 65, units: 1, status: "reserved", badge: "R", tone: "amber" },
+  { id: "BCC1 GF-14", building: "Building 1", floor: "Ground Floor", brand: "LandBank", category: "Banking & Financial Services", area: 260, units: 4, status: "occupied", badge: "LB", tone: "blue", logo: brandLogos["LandBank"] },
   { id: "CR-1-1F-2", building: "Building 1", floor: "Ground Floor", brand: "CR & Stairs", category: "Common Facility", area: 0, units: 1, status: "occupied", badge: "CR", tone: "blue", isUtility: true },
 
-  // Building 2 — 1st Floor / Ground Floor (16 cols: Robinsons 4U + Blank 1U + Sun Savings 1U + CR@7 + 8U + CR@16)
-  { id: "BCC2 GF-01", building: "Building 2", floor: "Ground Floor", brand: "Robinsons Supermarket", category: "Supermarket & Groceries", area: 255.6, units: 4, status: "occupied", badge: "RS", tone: "red", logo: brandLogos["Robinsons Supermarket"] },
-  { id: "BCC2 GF-05", building: "Building 2", floor: "Ground Floor", brand: "Leased Space", category: "Reserved / Leased", area: 63.9, units: 1, status: "reserved", badge: "LS", tone: "blue" },
+  // (2026-07-13) Building 2 GF: Robinsons 5U, Sun Savings 1U, CR@7, 2U + 7U yellow Reserved, CR@17
+  { id: "BCC2 GF-01", building: "Building 2", floor: "Ground Floor", brand: "Robinsons Supermarket", category: "Supermarket & Groceries", area: 319.5, units: 5, status: "occupied", badge: "RS", tone: "red", logo: brandLogos["Robinsons Supermarket"] },
   { id: "BCC2 GF-06", building: "Building 2", floor: "Ground Floor", brand: "Sun Savings", category: "Bank & Consumer Finance", area: 63.9, units: 1, status: "occupied", badge: "SUN", tone: "sun", logo: brandLogos["Sun Savings"] },
   { id: "CR-2-1F-1", building: "Building 2", floor: "Ground Floor", brand: "CR & Stairs", category: "Common Facility", area: 0, units: 1, status: "occupied", badge: "CR", tone: "blue", isUtility: true },
-  { id: "BCC2 GF-08", building: "Building 2", floor: "Ground Floor", brand: "Katipunan Bank", category: "Banking & Financial Services", area: 58.27, units: 1, status: "occupied", badge: "KB", tone: "blue" },
-  { id: "BCC2 GF-09", building: "Building 2", floor: "Ground Floor", brand: "Available Unit", category: "Retail / Dining", area: 54.41, units: 1, status: "available", badge: "+", tone: "green" },
-  { id: "BCC2 GF-10", building: "Building 2", floor: "Ground Floor", brand: "Leased Space", category: "Reserved / Leased", area: 247.09, units: 6, status: "reserved", badge: "LS", tone: "blue" },
+  { id: "BCC2 GF-07", building: "Building 2", floor: "Ground Floor", brand: "Reserved", category: "Reserved Unit", area: 120.24, units: 2, status: "reserved", badge: "R", tone: "amber" },
+  { id: "BCC2 GF-09", building: "Building 2", floor: "Ground Floor", brand: "Reserved", category: "Reserved Unit", area: 301.5, units: 7, status: "reserved", badge: "R", tone: "amber" },
   { id: "CR-2-1F-2", building: "Building 2", floor: "Ground Floor", brand: "CR & Stairs", category: "Common Facility", area: 0, units: 1, status: "occupied", badge: "CR", tone: "blue", isUtility: true },
 
-  // Building 2 — 2nd Floor (16 cols: 6U + CR@7 + 8U + CR@16 under LandBank end)
+  // (2026-07-13) Building 2 2F: 14 open units + The Studio (last unit) + CR@7 & CR@17 (17 cols)
   { id: "BCC2 SF-01", building: "Building 2", floor: "Second Floor", brand: "Available Unit", category: "Office / Wellness", area: 63.9, units: 1, status: "available", badge: "+", tone: "green" },
   { id: "BCC2 SF-02", building: "Building 2", floor: "Second Floor", brand: "Available Unit", category: "Office / Wellness", area: 63.9, units: 1, status: "available", badge: "+", tone: "green" },
   { id: "BCC2 SF-03", building: "Building 2", floor: "Second Floor", brand: "Available Unit", category: "Office / Wellness", area: 63.9, units: 1, status: "available", badge: "+", tone: "green" },
@@ -141,6 +160,7 @@ const seedLots: Lot[] = [
   { id: "BCC2 SF-13", building: "Building 2", floor: "Second Floor", brand: "Available Unit", category: "Office / Retail", area: 39.3, units: 1, status: "available", badge: "+", tone: "green" },
   { id: "BCC2 SF-14", building: "Building 2", floor: "Second Floor", brand: "Available Unit", category: "Office / Retail", area: 35.53, units: 1, status: "available", badge: "+", tone: "green" },
   { id: "BCC2 SF-15", building: "Building 2", floor: "Second Floor", brand: "Available Unit", category: "Office / Retail", area: 31.8, units: 1, status: "available", badge: "+", tone: "green" },
+  { id: "BCC2 SF-16", building: "Building 2", floor: "Second Floor", brand: "The Studio", category: "Creative & Photography Studio", area: 31.8, units: 1, status: "occupied", badge: "TS", tone: "blue", logo: brandLogos["The Studio"] },
   { id: "CR-2-2F-2", building: "Building 2", floor: "Second Floor", brand: "CR & Stairs", category: "Common Facility", area: 0, units: 1, status: "occupied", badge: "CR", tone: "blue", isUtility: true },
 ];
 
@@ -148,7 +168,8 @@ const presetBrands = [
   "7-Eleven",
   "Rose Pharmacy",
   "Celebrity Optical",
-  "Northmed",
+  "Northmed Clinic",
+  "Northmed Renal Dialysis Center",
   "MR.DIY",
   "Proweaver",
   "Katipunan Bank",
@@ -169,8 +190,9 @@ const presetBrands = [
 const brandDetails: Record<string, { category: string; area: number; badge: string; tone: string; logo?: string }> = {
   "7-Eleven": { category: "Convenience Store", area: 138.68, badge: "7", tone: "red", logo: brandLogos["7-Eleven"] },
   "Rose Pharmacy": { category: "Pharmacy & Health", area: 138.68, badge: "R", tone: "rose", logo: brandLogos["Rose Pharmacy"] },
-  "Celebrity Optical": { category: "Eyewear & Eye Care Clinic", area: 69.34, badge: "CO", tone: "teal" },
-  Northmed: { category: "Renal Dialysis & Medical Care", area: 208.02, badge: "NM", tone: "teal" },
+  "Celebrity Optical": { category: "Eyewear & Eye Care Clinic", area: 69.34, badge: "CO", tone: "teal", logo: brandLogos["Celebrity Optical"] },
+  "Northmed Clinic": { category: "Medical & Outpatient Clinic", area: 69.34, badge: "NC", tone: "teal", logo: brandLogos["Northmed Clinic"] },
+  "Northmed Renal Dialysis Center": { category: "Renal Dialysis & Medical Care", area: 208.02, badge: "NM", tone: "teal", logo: brandLogos["Northmed Renal Dialysis Center"] },
   "Palawan Pawnshop": { category: "Remittance, Pawn & Money Transfer", area: 69.34, badge: "P", tone: "yellow", logo: brandLogos["Palawan Pawnshop"] },
   "Nuat Thai": { category: "Foot & Body Massage Wellness", area: 56, badge: "NT", tone: "teal", logo: brandLogos["Nuat Thai"] },
   "Sun Savings": { category: "Bank & Consumer Finance", area: 63.9, badge: "SUN", tone: "sun", logo: brandLogos["Sun Savings"] },
@@ -179,11 +201,12 @@ const brandDetails: Record<string, { category: string; area: number; badge: stri
   AFPSLAI: { category: "Financial & Savings Association", area: 62, badge: "AF", tone: "teal", logo: brandLogos["AFPSLAI"] },
   "LCTC Foundation, Inc.": { category: "Community & Education", area: 52, badge: "LC", tone: "blue", logo: brandLogos["LCTC Foundation, Inc."] },
   "Robinsons Supermarket": { category: "Supermarket & Groceries", area: 255.6, badge: "RS", tone: "red", logo: brandLogos["Robinsons Supermarket"] },
-  Asialink: { category: "Finance & Lending Office", area: 54, badge: "AL", tone: "blue" },
-  Proweaver: { category: "BPO & Web Design Office", area: 138.68, badge: "PW", tone: "blue" },
-  "Katipunan Bank": { category: "Banking & Financial Services", area: 58.27, badge: "KB", tone: "blue" },
-  "AI Dental Clinic": { category: "Dental & Oral Care Clinic", area: 65, badge: "AD", tone: "teal" },
-  "P-Planet Play House": { category: "Family Indoor Playground", area: 60, badge: "PP", tone: "green" },
+  Asialink: { category: "Finance & Lending Office", area: 108, badge: "AL", tone: "blue", logo: brandLogos["Asialink"] },
+  Proweaver: { category: "BPO & Web Design Office", area: 195, badge: "PW", tone: "blue", logo: brandLogos["Proweaver"] },
+  "Katipunan Bank": { category: "Banking & Financial Services", area: 58.27, badge: "KB", tone: "blue", logo: brandLogos["Katipunan Bank"] },
+  "AI Dental Clinic": { category: "Dental & Oral Care Clinic", area: 65, badge: "AD", tone: "teal", logo: brandLogos["AI Dental Clinic"] },
+  "P-Planet Play House": { category: "Family Indoor Playground", area: 60, badge: "PP", tone: "green", logo: brandLogos["P-Planet Play House"] },
+  "The Studio": { category: "Creative & Photography Studio", area: 31.8, badge: "TS", tone: "blue", logo: brandLogos["The Studio"] },
 };
 
 // (2026-07-13) Added official tenant phone, email & Facebook per tenant page
@@ -194,6 +217,7 @@ type BranchProfile = {
   landline?: string;
   email?: string;
   facebook?: string;
+  website?: string;
   tagline: string;
   description: string;
   story: string[];
@@ -252,11 +276,11 @@ const branchProfiles: Record<string, BranchProfile> = {
     phone: "0917 773 0233",
     email: "celebrityoptical@gmail.com",
     facebook: "CELEBRITY OPTICAL",
-    tagline: "Modern vision care, eye examinations, and stylish prescription eyewear in Northern Cebu.",
+    tagline: "Cebu's trusted eye care clinic and optical boutique led by Dr. Christine Fernandez.",
     description: "Celebrity Optical clinic at Building 1 Ground Floor beside Rose Pharmacy offering eye exams, prescription glasses, and lenses.",
     story: [
-      "Celebrity Optical makes professional vision testing and quality eyewear accessible right inside Bogo City Centrum. Situated beside Rose Pharmacy on Building 1 Ground Floor, the clinic welcomes students, professionals, and seniors for thorough eye checkups.",
-      "Visitors can browse contemporary frames, anti-radiation lenses, progressive eyeglasses, and contact lenses fitted with personalized optical guidance."
+      "Founded by optometrist Dr. Christine Fernandez and known across Cebu including SM Seaside City Cebu and The Hospital at Maayo, Celebrity Optical brings professional eye care and stylish eyewear directly to Northern Cebu at Bogo City Centrum.",
+      "Situated beside Rose Pharmacy on Building 1 Ground Floor, visitors can book thorough computerized eye checkups and choose from contemporary frames, anti-radiation lenses, progressive eyeglasses, and contact lenses."
     ],
     highlights: [
       "Comprehensive computerized eye examination and refraction",
@@ -267,24 +291,46 @@ const branchProfiles: Record<string, BranchProfile> = {
     photo: "./images/centrum-day-facade.jpg",
     mapsQuery: "Celebrity Optical Bogo City Centrum Taytayan Bogo City Cebu",
   },
-  Northmed: {
-    hours: "6:00 AM – 6:00 PM",
+  "Northmed Clinic": {
+    hours: "8:00 AM – 5:00 PM",
     days: "Monday – Saturday",
     phone: "0917 700 5065",
     email: "northmed.bogocentrum@gmail.com",
     facebook: "Northmed Bogo Centrum",
-    tagline: "Dedicated renal dialysis and specialized medical care serving Northern Cebu families.",
-    description: "Northmed Renal Dialysis Center occupies three ground-floor units beside LandBank in Building 1, offering accessible outpatient dialysis care.",
+    tagline: "Accessible outpatient consultations and primary medical care on Building 1 Ground Floor.",
+    description: "Northmed Clinic occupies a dedicated ground-floor unit beside Northmed Renal Dialysis Center in Building 1 for consultations and checkups.",
     story: [
-      "Northmed Renal Dialysis Center is a vital healthcare anchor at Bogo City Centrum, spanning three connected Ground Floor units right beside LandBank. Designed for patient comfort and clinical reliability, the center eliminates long travel times for Northern Cebu dialysis patients.",
+      "Northmed Clinic provides convenient outpatient consultations and primary healthcare services right on Building 1 Ground Floor, directly beside Northmed Renal Dialysis Center.",
+      "Patients and families can easily schedule medical checkups with level ground-floor entry and direct parking access right outside the clinic."
+    ],
+    highlights: [
+      "Outpatient medical consultations and follow-up checkups",
+      "Directly connected beside Northmed Renal Dialysis Center",
+      "Convenient ground-floor access near Rose Pharmacy and central parking"
+    ],
+    visitNote: "Located at Unit BCC1 GF-08 on Building 1 Ground Floor right beside Northmed Renal Dialysis Center.",
+    photo: "./images/centrum-day-facade.jpg",
+    mapsQuery: "Northmed Bogo City Centrum Taytayan Bogo City Cebu",
+  },
+  "Northmed Renal Dialysis Center": {
+    hours: "6:00 AM – 6:00 PM",
+    days: "Monday – Saturday",
+    phone: "0917 700 5065",
+    landline: "(032) 517-8884",
+    email: "northmed.bogocentrum@gmail.com",
+    facebook: "Northmed Bogo Centrum",
+    tagline: "PhilHealth-accredited renal dialysis center serving Northern Cebu families.",
+    description: "Northmed Renal Dialysis Center occupies three ground-floor units between Northmed Clinic and Palawan Pawnshop in Building 1.",
+    story: [
+      "Northmed Renal Dialysis Center is a vital healthcare anchor at Bogo City Centrum, spanning three connected Ground Floor units right beside Northmed Clinic. Supporting PhilHealth and local medical assistance programs, the center eliminates long travel times for Northern Cebu dialysis patients.",
       "With level ground-floor entry, wide shaded walkways, and direct central parking right outside the doors, patients and caregivers enjoy safe, stress-free drop-off and pickup."
     ],
     highlights: [
       "Spacious three-unit outpatient renal dialysis facility",
       "Easy ground-floor wheelchair and drop-off access from central parking",
-      "Near Rose Pharmacy, LandBank, and Palawan Pawnshop for family errands"
+      "Directly beside Northmed Clinic, Palawan Pawnshop, and Rose Pharmacy"
     ],
-    visitNote: "Located on Building 1 Ground Floor directly between Palawan Pawnshop and LandBank.",
+    visitNote: "Located on Building 1 Ground Floor between Northmed Clinic and Palawan Pawnshop.",
     photo: "./images/centrum-day-facade.jpg",
     mapsQuery: "Northmed Renal Dialysis Center Bogo City Centrum Taytayan Bogo City Cebu",
   },
@@ -394,34 +440,78 @@ const branchProfiles: Record<string, BranchProfile> = {
     phone: "0949 884 5080",
     email: "kbcbogo@gmail.com",
     facebook: "Katipunan Banking Corporation",
-    tagline: "Dependable community banking, business financing, and savings services in Northern Cebu.",
-    description: "Katipunan Banking Corporation Bogo branch at Building 2 Ground Floor offering deposits, SME loans, and financial services.",
+    website: "https://www.katipunanbank.com",
+    tagline: "Katipunan Banking Corporation — dependable community banking and SME financing in Northern Cebu.",
+    description: "Katipunan Banking Corporation Bogo branch at Building 1 2nd Floor offering deposits, SME loans, and financial services.",
     story: [
-      "Katipunan Banking Corporation strengthens Bogo City Centrum's growing financial corridor on Building 2 Ground Floor. Serving local businesses, families, and professionals, the branch provides responsive account services and accessible loan programs.",
-      "Positioned right past the Building 2 central stairwell, clients enjoy easy ground-floor access and spacious parking right outside."
+      "Katipunan Banking Corporation (headquartered in Dipolog City with its Visayas Area Office in Cebu City) brings accessible community banking and business financing to Building 1 Second Floor at Bogo City Centrum.",
+      "Located right beside Proweaver near the Building 1 central staircase, clients enjoy responsive account services, SME loans, and spacious parking downstairs."
     ],
     highlights: [
       "Deposit accounts, microfinance, and SME business lending",
       "Direct branch assistance at Bogo City Centrum",
-      "Convenient Building 2 Ground Floor location near Sun Savings Bank"
+      "Convenient Building 1 Second Floor location beside Proweaver"
     ],
-    visitNote: "Located at Unit BCC2 GF-08 on Building 2 Ground Floor right beside the first CR & Stairs.",
+    visitNote: "Located at Unit BCC1 SF-08 on Building 1 Second Floor right beside Proweaver.",
     photo: "./images/centrum-day-facade.jpg",
     mapsQuery: "Katipunan Bank Bogo City Centrum Taytayan Bogo City Cebu",
+  },
+  "The Studio": {
+    hours: "9:00 AM – 6:00 PM",
+    days: "Monday – Sunday",
+    phone: "0920 441 7517",
+    email: "bogocity.centrum@gmail.com",
+    facebook: "The Studio Bogo",
+    tagline: "Dedicated creative, portrait, and production studio on Building 2 2nd Floor.",
+    description: "The Studio occupies the end unit on Building 2 2nd Floor at Bogo City Centrum, offering a modern creative and studio space in Northern Cebu.",
+    story: [
+      "Located at the quiet end unit of Building 2 Second Floor right beside the rear stairwell, The Studio brings a dedicated creative and photography workspace to Bogo City Centrum.",
+      "With convenient central parking downstairs and a calm upstairs atmosphere, clients and creatives can book sessions comfortably without leaving Northern Cebu."
+    ],
+    highlights: [
+      "Private creative and portrait studio space on Building 2 2nd Floor",
+      "Quiet end-unit location right beside Building 2 rear CR & Stairs",
+      "Inquiries via Bogo City Centrum Admin (0920 441 7517) or bogocity.centrum@gmail.com"
+    ],
+    visitNote: "Located at Unit BCC2 SF-16 (last unit) on Building 2 Second Floor right beside the rear stairwell.",
+    photo: "./images/centrum-day-facade.jpg",
+    mapsQuery: "Bogo City Centrum Taytayan Bogo City Cebu",
+  },
+  "Bogo City Centrum Office": {
+    hours: "9:00 AM – 6:00 PM",
+    days: "Monday – Saturday",
+    phone: "0920 441 7517",
+    email: "bogocity.centrum@gmail.com",
+    facebook: "Bogo City Centrum",
+    tagline: "Official Building Administration and Commercial Leasing Desk of Bogo City Centrum.",
+    description: "Bogo City Centrum Management & Leasing Office on Building 1 2nd Floor handling tenant support, administration, and commercial space inquiries.",
+    story: [
+      "The Bogo City Centrum Office serves as the on-site hub for Building Administration (Mariane Cañastra) and Commercial Leasing inquiries (Sherylou, +63 975 818 7101).",
+      "Prospective brands can drop by to request official floor plans, tour available Ground and Second Floor units across Building 1 and Building 2, and coordinate lease applications."
+    ],
+    highlights: [
+      "Building Admin: Mariane Cañastra (0920 441 7517)",
+      "Commercial Leasing Desk: Sherylou (+63 975 818 7101)",
+      "Official Email: bogocity.centrum@gmail.com"
+    ],
+    visitNote: "Located at Unit BCC1 SF-17 on Building 1 Second Floor beside P-Planet Play House and the rear stairwell.",
+    photo: "./images/centrum-day-facade.jpg",
+    mapsQuery: "Bogo City Centrum Taytayan Bogo City Cebu",
   },
   Proweaver: {
     hours: "24/7 Corporate Operations",
     days: "Monday – Sunday",
-    tagline: "Leading Cebu BPO and custom web design operations hub on Building 1 2nd Floor.",
-    description: "Proweaver Bogo branch on Building 1 2nd Floor delivering custom web design, digital services, and BPO career opportunities in Northern Cebu.",
+    website: "https://www.proweaver.com",
+    tagline: "Cebu's premier custom web design, SEO, and digital BPO operations hub on Building 1 2nd Floor.",
+    description: "Proweaver, Inc. Bogo branch on Building 1 2nd Floor delivering custom web design, digital marketing, and BPO careers in Northern Cebu.",
     story: [
-      "Proweaver brings world-class web design and BPO operations directly to Northern Cebu from its two-unit hub on Building 1 Second Floor. Local tech talent and creative professionals can build rewarding careers close to home without commuting to Metro Cebu.",
-      "Located right next to the Building 1 central staircase, team members enjoy easy access to 7-Eleven, Robinsons Supermarket, and dining stops right downstairs."
+      "Proweaver, Inc. (from 'Professional' and 'Weaver') is a leading Cebu-based web design, SEO, and digital BPO company serving small-to-medium businesses worldwide for over 20 years.",
+      "From its three-unit hub on Building 1 Second Floor, Proweaver empowers Northern Cebu designers, developers, and digital marketers to build global careers close to home."
     ],
     highlights: [
-      "Two-unit BPO and custom web design operations center",
-      "Career opportunities for Northern Cebu tech and creative talent",
-      "Steps away from 24/7 convenience and highway transit"
+      "Custom website design, WordPress, e-commerce, SEO, and graphic design",
+      "Three-unit Northern Cebu digital BPO and web operations hub",
+      "Steps away from 24/7 convenience at 7-Eleven and Taytayan Highway transit"
     ],
     visitNote: "Located on Building 1 Second Floor immediately to the right of the first CR & Stairs.",
     photo: "./images/centrum-day-facade.jpg",
@@ -433,7 +523,8 @@ const branchProfiles: Record<string, BranchProfile> = {
     phone: "0966 319 8519",
     email: "kevinsam.fiel@asialinkfinance.com.ph",
     facebook: "Kevis Sam Fiel",
-    tagline: "Accessible financing solutions and loan assistance on Building 1 2nd Floor.",
+    website: "https://www.asialinkfinance.com.ph",
+    tagline: "Asialink Finance Corporation — fast, accessible business and vehicle financing in Northern Cebu.",
     description: "Asialink Finance office on Building 1 2nd Floor providing business financing, vehicle loans, and financial services for Northern Cebu.",
     story: [
       "Asialink Finance Corporation supports Northern Cebu entrepreneurs, OFW families, and vehicle owners with fast, accessible loan solutions from its office on Building 1 Second Floor.",
@@ -526,12 +617,12 @@ const branchProfiles: Record<string, BranchProfile> = {
     mapsQuery: "LCTC Foundation Bogo City Centrum Taytayan Bogo City Cebu",
   },
   "P-Planet Play House": {
-    hours: "10:00 AM – 8:00 PM",
+    hours: "10:00 AM – 7:00 PM",
     days: "Monday – Sunday",
     phone: "0917 659 4440",
     email: "playplanetbogo@gmail.com",
     facebook: "Play Planet Indoor Playground",
-    tagline: "Colorful indoor playground and family play hub for kids at Bogo City Centrum.",
+    tagline: "Air-conditioned indoor playground for playdates and family bonding at Bogo City Centrum.",
     description: "P-Planet Play House on Building 1 2nd Floor provides a safe, vibrant indoor playground for children and families in Northern Cebu.",
     story: [
       "P-Planet Play House turns Bogo City Centrum into a joyful weekend and after-school destination for families. Located on Building 1 Second Floor right above LandBank, this indoor play house gives kids a clean, air-conditioned space to climb, explore, and play safely.",
@@ -1228,7 +1319,18 @@ export default function Home() {
                                   </div>
                                 );
                               }
-                              const shortLabel = lot.brand === "LCTC Foundation, Inc." ? "LCTC" : lot.brand;
+                              const shortLabel =
+                                lot.brand === "Bogo City Centrum Office"
+                                  ? "Centrum"
+                                  : lot.brand === "Katipunan Bank"
+                                    ? "Katipunan"
+                                    : lot.brand === "AI Dental Clinic"
+                                      ? "AI Dental"
+                                      : lot.brand === "P-Planet Play House"
+                                        ? "Play Planet"
+                                        : lot.brand === "LCTC Foundation, Inc."
+                                          ? "LCTC"
+                                          : lot.brand;
                               const shortCode = lot.id.replace(/^BCC\d\s+/, "");
                               return (
                                 <button
@@ -1236,7 +1338,7 @@ export default function Home() {
                                   type="button"
                                   style={{ gridColumn: `span ${lot.units}` }}
                                   data-units={lot.units}
-                                  className={`unit-tile ${lot.status} ${activeStoreLot?.id === lot.id ? "focused" : ""} ${isVacantSelected ? "vacant-picked" : ""}`}
+                                  className={`unit-tile ${lot.status} ${lot.status === "reserved" && lot.tone === "amber" ? "tile-reserved-yellow" : ""} ${activeStoreLot?.id === lot.id ? "focused" : ""} ${isVacantSelected ? "vacant-picked" : ""}`}
                                   onClick={() => chooseLot(lot)}
                                 >
                                   {isVacantSelected && <span className="picked-check"><Check size={11} /></span>}
@@ -1287,7 +1389,16 @@ export default function Home() {
                                   </div>
                                 );
                               }
-                              const shortLabel = lot.brand === "Palawan Pawnshop" ? "Palawan" : lot.brand;
+                              const shortLabel =
+                                lot.brand === "Palawan Pawnshop"
+                                  ? "Palawan"
+                                  : lot.brand === "Celebrity Optical"
+                                    ? "Celebrity"
+                                    : lot.brand === "Northmed Clinic"
+                                      ? "Northmed"
+                                      : lot.brand === "Northmed Renal Dialysis Center"
+                                        ? "Northmed Dialysis"
+                                        : lot.brand;
                               const shortCode = lot.id.replace(/^BCC\d\s+/, "");
                               return (
                                 <button
@@ -1295,7 +1406,7 @@ export default function Home() {
                                   type="button"
                                   style={{ gridColumn: `span ${lot.units}` }}
                                   data-units={lot.units}
-                                  className={`unit-tile ${lot.status} ${activeStoreLot?.id === lot.id ? "focused" : ""} ${isVacantSelected ? "vacant-picked" : ""}`}
+                                  className={`unit-tile ${lot.status} ${lot.status === "reserved" && lot.tone === "amber" ? "tile-reserved-yellow" : ""} ${activeStoreLot?.id === lot.id ? "focused" : ""} ${isVacantSelected ? "vacant-picked" : ""}`}
                                   onClick={() => chooseLot(lot)}
                                 >
                                   {isVacantSelected && <span className="picked-check"><Check size={11} /></span>}
@@ -1335,28 +1446,28 @@ export default function Home() {
                           </div>
                         </div>
 
-                        {/* (2026-07-13) Aligned parking road gap to Col 7 CR & Stairs (6+1+4+1+5) */}
+                        {/* (2026-07-13) Aligned parking bays & road gap to 19-col grid (6+1+5+1+6) */}
                         <div className="parking-asphalt-body">
                           <div className="parking-bay-grid-13">
                             <div className="parking-bay-group" style={{ gridColumn: "span 6" }}>
                               {Array.from({ length: 21 }).map((_, i) => <i key={i} />)}
                             </div>
                             <div className="parking-road-gap" style={{ gridColumn: "span 1" }} aria-hidden="true" />
-                            <div className="parking-bay-group" style={{ gridColumn: "span 4" }}>
-                              {Array.from({ length: 14 }).map((_, i) => <i key={i} />)}
-                            </div>
-                            <div className="parking-road-gap" style={{ gridColumn: "span 1" }} aria-hidden="true" />
                             <div className="parking-bay-group" style={{ gridColumn: "span 5" }}>
                               {Array.from({ length: 17 }).map((_, i) => <i key={i} />)}
+                            </div>
+                            <div className="parking-road-gap" style={{ gridColumn: "span 1" }} aria-hidden="true" />
+                            <div className="parking-bay-group" style={{ gridColumn: "span 6" }}>
+                              {Array.from({ length: 20 }).map((_, i) => <i key={i} />)}
                             </div>
                           </div>
 
                           <div className="median-grid-12">
                             <div className="plant-island" style={{ gridColumn: "span 6" }} aria-hidden="true" />
                             <div className="road-cutout" style={{ gridColumn: "span 1" }} aria-hidden="true" />
-                            <div className="plant-island" style={{ gridColumn: "span 4" }} aria-hidden="true" />
-                            <div className="road-cutout" style={{ gridColumn: "span 1" }} aria-hidden="true" />
                             <div className="plant-island" style={{ gridColumn: "span 5" }} aria-hidden="true" />
+                            <div className="road-cutout" style={{ gridColumn: "span 1" }} aria-hidden="true" />
+                            <div className="plant-island" style={{ gridColumn: "span 6" }} aria-hidden="true" />
                           </div>
 
                           <div className="parking-bay-grid-13">
@@ -1364,12 +1475,12 @@ export default function Home() {
                               {Array.from({ length: 21 }).map((_, i) => <i key={i} />)}
                             </div>
                             <div className="parking-road-gap" style={{ gridColumn: "span 1" }} aria-hidden="true" />
-                            <div className="parking-bay-group" style={{ gridColumn: "span 4" }}>
-                              {Array.from({ length: 14 }).map((_, i) => <i key={i} />)}
-                            </div>
-                            <div className="parking-road-gap" style={{ gridColumn: "span 1" }} aria-hidden="true" />
                             <div className="parking-bay-group" style={{ gridColumn: "span 5" }}>
                               {Array.from({ length: 17 }).map((_, i) => <i key={i} />)}
+                            </div>
+                            <div className="parking-road-gap" style={{ gridColumn: "span 1" }} aria-hidden="true" />
+                            <div className="parking-bay-group" style={{ gridColumn: "span 6" }}>
+                              {Array.from({ length: 20 }).map((_, i) => <i key={i} />)}
                             </div>
                           </div>
                         </div>
@@ -1377,19 +1488,19 @@ export default function Home() {
 
                       {(floor === "All Floors" || floor === "Ground Floor") && (() => {
                         const b2GfLots = getWingFloorLots("Building 2", "Ground Floor");
-                        const b2GfCols = b2GfLots.reduce((sum, l) => sum + l.units, 0);
                         return (
                         <div className="wing-floor-block wing-b-1f">
                           <div className="wing-floor-head">
                             <strong>BUILDING 2 · 1ST FLOOR (GROUND)</strong>
-                            <span>Main Entrance Side · 1 Open Unit</span>
+                            <span>Main Entrance Side · Fully Occupied / Reserved</span>
                           </div>
-                          <div className="unit-grid-12 unit-grid-uniform" style={{ gridTemplateColumns: `repeat(${b2GfCols}, minmax(0, 1fr))` }}>
+                          {/* (2026-07-13) 18fr track aligns Col 7 CR & Col 18 CR under LandBank 4th unit */}
+                          <div className="unit-grid-12 unit-grid-uniform" style={{ gridTemplateColumns: "5fr 1fr 1fr 2.222fr 7.778fr 1fr" }}>
                             {b2GfLots.map(lot => {
                               const isVacantSelected = selectedVacantIds.includes(lot.id);
                               if (lot.isUtility) {
                                 return (
-                                  <div key={lot.id} className="unit-tile unit-utility" style={{ gridColumn: `span ${lot.units}` }}>
+                                  <div key={lot.id} className="unit-tile unit-utility">
                                     <span>CR &amp;</span>
                                     <small>Stairs</small>
                                   </div>
@@ -1400,9 +1511,8 @@ export default function Home() {
                                 <button
                                   key={lot.id}
                                   type="button"
-                                  style={{ gridColumn: `span ${lot.units}` }}
                                   data-units={lot.units}
-                                  className={`unit-tile ${lot.status} ${activeStoreLot?.id === lot.id ? "focused" : ""} ${isVacantSelected ? "vacant-picked" : ""}`}
+                                  className={`unit-tile ${lot.status} ${lot.status === "reserved" && lot.tone === "amber" ? "tile-reserved-yellow" : ""} ${activeStoreLot?.id === lot.id ? "focused" : ""} ${isVacantSelected ? "vacant-picked" : ""}`}
                                   onClick={() => chooseLot(lot)}
                                 >
                                   {isVacantSelected && <span className="picked-check"><Check size={11} /></span>}
@@ -1433,19 +1543,19 @@ export default function Home() {
 
                       {(floor === "All Floors" || floor === "Second Floor") && (() => {
                         const b2SfLots = getWingFloorLots("Building 2", "Second Floor");
-                        const b2SfCols = b2SfLots.reduce((sum, l) => sum + l.units, 0);
                         return (
                         <div className="wing-floor-block wing-b-2f">
                           <div className="wing-floor-head">
                             <strong>BUILDING 2 · 2ND FLOOR</strong>
                             <span>14 Units Open · Click 1 or Multiple Units to Lease</span>
                           </div>
-                          <div className="unit-grid-12 unit-grid-uniform" style={{ gridTemplateColumns: `repeat(${b2SfCols}, minmax(0, 1fr))` }}>
+                          {/* (2026-07-13) Wider right-wing tiles & Col 18 CR aligned under Centrum Office */}
+                          <div className="unit-grid-12 unit-grid-uniform" style={{ gridTemplateColumns: "repeat(6, 1fr) 1fr repeat(9, 1.111fr) 1fr" }}>
                             {b2SfLots.map(lot => {
                               const isVacantSelected = selectedVacantIds.includes(lot.id);
                               if (lot.isUtility) {
                                 return (
-                                  <div key={lot.id} className="unit-tile unit-utility" style={{ gridColumn: `span ${lot.units}` }}>
+                                  <div key={lot.id} className="unit-tile unit-utility">
                                     <span>CR &amp;</span>
                                     <small>Stairs</small>
                                   </div>
@@ -1456,15 +1566,23 @@ export default function Home() {
                                 <button
                                   key={lot.id}
                                   type="button"
-                                  style={{ gridColumn: `span ${lot.units}` }}
                                   data-units={lot.units}
-                                  className={`unit-tile ${lot.status} ${activeStoreLot?.id === lot.id ? "focused" : ""} ${isVacantSelected ? "vacant-picked" : ""}`}
+                                  className={`unit-tile ${lot.status} ${lot.status === "reserved" && lot.tone === "amber" ? "tile-reserved-yellow" : ""} ${activeStoreLot?.id === lot.id ? "focused" : ""} ${isVacantSelected ? "vacant-picked" : ""}`}
                                   onClick={() => chooseLot(lot)}
                                 >
                                   {isVacantSelected && <span className="picked-check"><Check size={11} /></span>}
-                                  <strong className="vacant-title">{isVacantSelected ? "Selected" : "Vacant"}</strong>
-                                  <span className="vacant-id">{shortCode}</span>
-                                  <span className="vacant-area">{lot.area.toFixed(2)} sqm</span>
+                                  {lot.logo ? (
+                                    <>
+                                      <img className="unit-logo-img" src={lot.logo} alt={lot.brand} />
+                                      <span className="unit-sub">{lot.brand}</span>
+                                    </>
+                                  ) : (
+                                    <>
+                                      <strong className="vacant-title">{isVacantSelected ? "Selected" : "Vacant"}</strong>
+                                      <span className="vacant-id">{shortCode}</span>
+                                      <span className="vacant-area">{lot.area.toFixed(2)} sqm</span>
+                                    </>
+                                  )}
                                 </button>
                               );
                             })}
@@ -2249,6 +2367,24 @@ export default function Home() {
                           </div>
                         </div>
                       )}
+                      {profile.website && (
+                        <div className="tenant-info-row">
+                          <ExternalLink size={16} />
+                          <div>
+                            <strong>
+                              <a
+                                className="tenant-contact-link"
+                                href={profile.website}
+                                target="_blank"
+                                rel="noreferrer"
+                              >
+                                {profile.website.replace(/^https?:\/\/(www\.)?/, "")}
+                              </a>
+                            </strong>
+                            <span>Official Website</span>
+                          </div>
+                        </div>
+                      )}
                     </div>
 
                     <div className="tenant-sidebar-actions">
@@ -2406,6 +2542,20 @@ export default function Home() {
           </div>
         </div>
       )}
+
+      {/* (2026-07-13) Icon-only sticky bottom-right Messenger FAB, removed Message Us text */}
+      <a
+        href="https://m.me/bogocitycentrumph"
+        target="_blank"
+        rel="noreferrer"
+        className="messenger-fab"
+        title="Message Bogo City Centrum on Messenger"
+        aria-label="Message Bogo City Centrum on Messenger"
+      >
+        <svg viewBox="0 0 28 28" width="26" height="26" fill="currentColor" aria-hidden="true">
+          <path d="M14 2C7.25 2 2 6.95 2 13.63c0 3.5 1.43 6.52 3.77 8.61.2.18.32.43.33.7l.07 2.18c.02.69.74 1.14 1.37.86l2.43-1.07c.21-.09.44-.11.66-.05 1.07.29 2.21.45 3.37.45 6.75 0 12-4.95 12-11.63S20.75 2 14 2zm1.19 15.65-3.06-3.26-5.96 3.26 6.56-6.96 3.13 3.26 5.89-3.26-6.56 6.96z" />
+        </svg>
+      </a>
 
       {inquirySent && (
         <div className="toast" role="status">
