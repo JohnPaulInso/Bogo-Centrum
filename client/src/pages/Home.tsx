@@ -30,7 +30,8 @@ import {
 type Status = "occupied" | "available" | "reserved";
 type Floor = "Ground Floor" | "Second Floor";
 type MapFloorView = "All Floors" | Floor;
-type Building = "Building A" | "Building B";
+// (2026-07-13) Renamed Building A/B to official Building 1/2, was Building A/B
+type Building = "Building 1" | "Building 2";
 
 // (2026-07-13) Extended Lot model with unit span and utility flag, was fixed 1-slot lots
 type Lot = {
@@ -50,8 +51,8 @@ type Lot = {
 
 type Filter =
   | "All Brands"
-  | "Building A"
-  | "Building B"
+  | "Building 1"
+  | "Building 2"
   | "Banking & Pawn"
   | "Convenience & Pharmacy"
   | "Retail & Wellness"
@@ -71,71 +72,72 @@ const brandLogos: Record<string, string> = {
   "Robinsons Supermarket": "./images/logos/robinsons-supermarket.webp",
 };
 
+// (2026-07-13) Updated lot IDs to official BCC1/BCC2 codes, was A/B codes
 const carouselBrands = [
-  { name: "7-Eleven", logo: "./images/logos/7-eleven.png", lotId: "A-101" },
-  { name: "Rose Pharmacy", logo: "./images/logos/rose-pharmacy.webp", lotId: "A-104" },
-  { name: "MR.DIY", logo: "./images/logos/mr-diy.png", lotId: "A-201" },
-  { name: "Robinsons Supermarket", logo: "./images/logos/robinsons-supermarket.webp", lotId: "B-101" },
-  { name: "LandBank", logo: "./images/logos/landbank.svg", lotId: "A-110" },
-  { name: "Palawan Pawnshop", logo: "./images/logos/palawan-pawnshop.png", lotId: "A-109" },
-  { name: "Sun Savings", logo: "./images/logos/sun-savings.png", lotId: "B-106" },
-  { name: "AFPSLAI", logo: "./images/logos/afpslai.png", lotId: "A-210" },
-  { name: "Nuat Thai", logo: "./images/logos/nuat-thai.png", lotId: "A-211" },
-  { name: "LCTC Foundation, Inc.", logo: "./images/logos/lctc-foundation.png", lotId: "A-212" },
+  { name: "7-Eleven", logo: "./images/logos/7-eleven.png", lotId: "BCC1 GF-01" },
+  { name: "Rose Pharmacy", logo: "./images/logos/rose-pharmacy.webp", lotId: "BCC1 GF-04" },
+  { name: "MR.DIY", logo: "./images/logos/mr-diy.png", lotId: "BCC1 SF-01" },
+  { name: "Robinsons Supermarket", logo: "./images/logos/robinsons-supermarket.webp", lotId: "BCC2 GF-01" },
+  { name: "LandBank", logo: "./images/logos/landbank.svg", lotId: "BCC1 GF-09" },
+  { name: "Palawan Pawnshop", logo: "./images/logos/palawan-pawnshop.png", lotId: "BCC1 GF-08" },
+  { name: "Sun Savings", logo: "./images/logos/sun-savings.png", lotId: "BCC2 GF-06" },
+  { name: "AFPSLAI", logo: "./images/logos/afpslai.png", lotId: "BCC1 SF-09" },
+  { name: "Nuat Thai", logo: "./images/logos/nuat-thai.png", lotId: "BCC1 SF-10" },
+  { name: "LCTC Foundation, Inc.", logo: "./images/logos/lctc-foundation.png", lotId: "BCC1 SF-11" },
 ];
 
-// (2026-07-13) Updated 14-bay grid: MR.DIY 5U, Optical Clinic next to Rose, Robinsons 4U
+// (2026-07-13) Set GF-03 to 1U, MR.DIY aligned over Rose, SF-06 replaces DermaSure, CR@Col 7
 const seedLots: Lot[] = [
-  // Building A — 2nd Floor (12 leasable units + 2 CR & Stairs cores = 14 bays)
-  { id: "A-201", building: "Building A", floor: "Second Floor", brand: "MR.DIY", category: "Home Improvement & Variety", area: 325, units: 5, status: "occupied", badge: "MR", tone: "yellow", logo: brandLogos["MR.DIY"] },
-  { id: "A-206", building: "Building A", floor: "Second Floor", brand: "DermaSure", category: "Dermatology & Skin Clinic", area: 65, units: 1, status: "occupied", badge: "DS", tone: "teal" },
-  { id: "CR-A2-1", building: "Building A", floor: "Second Floor", brand: "CR & Stairs", category: "Common Facility", area: 0, units: 1, status: "occupied", badge: "CR", tone: "blue", isUtility: true },
-  { id: "A-207", building: "Building A", floor: "Second Floor", brand: "BPO Company", category: "Corporate / BPO Office", area: 195, units: 3, status: "occupied", badge: "BPO", tone: "blue" },
-  { id: "A-210", building: "Building A", floor: "Second Floor", brand: "AFPSLAI", category: "Financial & Savings Association", area: 68, units: 1, status: "occupied", badge: "AF", tone: "teal", logo: brandLogos["AFPSLAI"] },
-  { id: "A-211", building: "Building A", floor: "Second Floor", brand: "Nuat Thai", category: "Foot & Body Massage Wellness", area: 72, units: 1, status: "occupied", badge: "NT", tone: "teal", logo: brandLogos["Nuat Thai"] },
-  { id: "A-212", building: "Building A", floor: "Second Floor", brand: "LCTC Foundation, Inc.", category: "Community & Education", area: 68, units: 1, status: "occupied", badge: "LC", tone: "blue", logo: brandLogos["LCTC Foundation, Inc."] },
-  { id: "CR-A2-2", building: "Building A", floor: "Second Floor", brand: "CR & Stairs", category: "Common Facility", area: 0, units: 1, status: "occupied", badge: "CR", tone: "blue", isUtility: true },
+  // Building 1 — 2nd Floor (17 cols: MR.DIY 5U + SF-06 1U + CR@7 + 9U + CR@17)
+  { id: "BCC1 SF-01", building: "Building 1", floor: "Second Floor", brand: "MR.DIY", category: "Home Improvement & Variety", area: 362, units: 5, status: "occupied", badge: "MR", tone: "yellow", logo: brandLogos["MR.DIY"] },
+  { id: "BCC1 SF-06", building: "Building 1", floor: "Second Floor", brand: "Available Unit", category: "Office / Retail", area: 72.4, units: 1, status: "available", badge: "+", tone: "green" },
+  { id: "CR-1-2F-1", building: "Building 1", floor: "Second Floor", brand: "CR & Stairs", category: "Common Facility", area: 0, units: 1, status: "occupied", badge: "CR", tone: "blue", isUtility: true },
+  { id: "BCC1 SF-08", building: "Building 1", floor: "Second Floor", brand: "BPO Company", category: "Corporate / BPO Office", area: 195, units: 5, status: "occupied", badge: "BPO", tone: "blue" },
+  { id: "BCC1 SF-09", building: "Building 1", floor: "Second Floor", brand: "AFPSLAI", category: "Financial & Savings Association", area: 62, units: 1, status: "occupied", badge: "AF", tone: "teal", logo: brandLogos["AFPSLAI"] },
+  { id: "BCC1 SF-10", building: "Building 1", floor: "Second Floor", brand: "Nuat Thai", category: "Foot & Body Massage Wellness", area: 56, units: 1, status: "occupied", badge: "NT", tone: "teal", logo: brandLogos["Nuat Thai"] },
+  { id: "BCC1 SF-11", building: "Building 1", floor: "Second Floor", brand: "LCTC Foundation, Inc.", category: "Community & Education", area: 52, units: 1, status: "occupied", badge: "LC", tone: "blue", logo: brandLogos["LCTC Foundation, Inc."] },
+  { id: "BCC1 SF-12", building: "Building 1", floor: "Second Floor", brand: "Available Unit", category: "Office / Wellness", area: 47.12, units: 1, status: "available", badge: "+", tone: "green" },
+  { id: "CR-1-2F-2", building: "Building 1", floor: "Second Floor", brand: "CR & Stairs", category: "Common Facility", area: 0, units: 1, status: "occupied", badge: "CR", tone: "blue", isUtility: true },
 
-  // Building A — 1st Floor / Ground Floor (12 leasable units + 2 CR & Stairs cores = 14 bays)
-  { id: "A-101", building: "Building A", floor: "Ground Floor", brand: "7-Eleven", category: "Convenience Store", area: 130, units: 2, status: "occupied", badge: "7", tone: "red", logo: brandLogos["7-Eleven"] },
-  { id: "A-103", building: "Building A", floor: "Ground Floor", brand: "Available Unit", category: "Retail / F&B", area: 65, units: 1, status: "available", badge: "+", tone: "green" },
-  { id: "A-104", building: "Building A", floor: "Ground Floor", brand: "Rose Pharmacy", category: "Pharmacy & Health", area: 130, units: 2, status: "occupied", badge: "R", tone: "rose", logo: brandLogos["Rose Pharmacy"] },
-  { id: "A-106", building: "Building A", floor: "Ground Floor", brand: "Optical Clinic", category: "Eyewear & Eye Care Clinic", area: 65, units: 1, status: "occupied", badge: "OC", tone: "teal" },
-  { id: "CR-A1-1", building: "Building A", floor: "Ground Floor", brand: "CR & Stairs", category: "Common Facility", area: 0, units: 1, status: "occupied", badge: "CR", tone: "blue", isUtility: true },
-  { id: "A-107", building: "Building A", floor: "Ground Floor", brand: "Available Unit", category: "Retail / Services", area: 65, units: 1, status: "available", badge: "+", tone: "green" },
-  { id: "A-108", building: "Building A", floor: "Ground Floor", brand: "Available Unit", category: "Retail / Services", area: 65, units: 1, status: "available", badge: "+", tone: "green" },
-  { id: "A-109", building: "Building A", floor: "Ground Floor", brand: "Palawan Pawnshop", category: "Remittance, Pawn & Money Transfer", area: 65, units: 1, status: "occupied", badge: "P", tone: "yellow", logo: brandLogos["Palawan Pawnshop"] },
-  { id: "A-110", building: "Building A", floor: "Ground Floor", brand: "LandBank", category: "Banking & Financial Services", area: 195, units: 3, status: "occupied", badge: "LB", tone: "blue", logo: brandLogos["LandBank"] },
-  { id: "CR-A1-2", building: "Building A", floor: "Ground Floor", brand: "CR & Stairs", category: "Common Facility", area: 0, units: 1, status: "occupied", badge: "CR", tone: "blue", isUtility: true },
+  // Building 1 — 1st Floor / Ground Floor (17 cols: 7-11 2U + GF-03 1U + Rose 2U + Optical 1U + CR@7 + 9U + CR@17)
+  { id: "BCC1 GF-01", building: "Building 1", floor: "Ground Floor", brand: "7-Eleven", category: "Convenience Store", area: 138.68, units: 2, status: "occupied", badge: "7", tone: "red", logo: brandLogos["7-Eleven"] },
+  { id: "BCC1 GF-03", building: "Building 1", floor: "Ground Floor", brand: "Available Unit", category: "Retail / F&B", area: 95.54, units: 1, status: "available", badge: "+", tone: "green" },
+  { id: "BCC1 GF-04", building: "Building 1", floor: "Ground Floor", brand: "Rose Pharmacy", category: "Pharmacy & Health", area: 138.68, units: 2, status: "occupied", badge: "R", tone: "rose", logo: brandLogos["Rose Pharmacy"] },
+  { id: "BCC1 GF-06", building: "Building 1", floor: "Ground Floor", brand: "Optical Clinic", category: "Eyewear & Eye Care Clinic", area: 69.34, units: 1, status: "occupied", badge: "OC", tone: "teal" },
+  { id: "CR-1-1F-1", building: "Building 1", floor: "Ground Floor", brand: "CR & Stairs", category: "Common Facility", area: 0, units: 1, status: "occupied", badge: "CR", tone: "blue", isUtility: true },
+  { id: "BCC1 GF-07", building: "Building 1", floor: "Ground Floor", brand: "Available Unit", category: "Retail / Services", area: 69.34, units: 1, status: "available", badge: "+", tone: "green" },
+  { id: "BCC1 GF-08", building: "Building 1", floor: "Ground Floor", brand: "Palawan Pawnshop", category: "Remittance, Pawn & Money Transfer", area: 69.34, units: 1, status: "occupied", badge: "P", tone: "yellow", logo: brandLogos["Palawan Pawnshop"] },
+  { id: "BCC1 GF-08B", building: "Building 1", floor: "Ground Floor", brand: "Leased Space", category: "Reserved / Leased", area: 195, units: 3, status: "reserved", badge: "LS", tone: "blue" },
+  { id: "BCC1 GF-09", building: "Building 1", floor: "Ground Floor", brand: "LandBank", category: "Banking & Financial Services", area: 208.02, units: 4, status: "occupied", badge: "LB", tone: "blue", logo: brandLogos["LandBank"] },
+  { id: "CR-1-1F-2", building: "Building 1", floor: "Ground Floor", brand: "CR & Stairs", category: "Common Facility", area: 0, units: 1, status: "occupied", badge: "CR", tone: "blue", isUtility: true },
 
-  // Building B — 1st Floor / Ground Floor (12 leasable units + 2 CR & Stairs cores = 14 bays)
-  { id: "B-101", building: "Building B", floor: "Ground Floor", brand: "Robinsons Supermarket", category: "Supermarket & Groceries", area: 260, units: 4, status: "occupied", badge: "RS", tone: "red", logo: brandLogos["Robinsons Supermarket"] },
-  { id: "B-105", building: "Building B", floor: "Ground Floor", brand: "Available Unit", category: "Retail / F&B", area: 65, units: 1, status: "available", badge: "+", tone: "green" },
-  { id: "B-106", building: "Building B", floor: "Ground Floor", brand: "Sun Savings", category: "Bank & Consumer Finance", area: 65, units: 1, status: "occupied", badge: "SUN", tone: "sun", logo: brandLogos["Sun Savings"] },
-  { id: "CR-B1-1", building: "Building B", floor: "Ground Floor", brand: "CR & Stairs", category: "Common Facility", area: 0, units: 1, status: "occupied", badge: "CR", tone: "blue", isUtility: true },
-  { id: "B-107", building: "Building B", floor: "Ground Floor", brand: "Available Unit", category: "Retail / Dining", area: 65, units: 1, status: "available", badge: "+", tone: "green" },
-  { id: "B-108", building: "Building B", floor: "Ground Floor", brand: "Available Unit", category: "Retail / Dining", area: 65, units: 1, status: "available", badge: "+", tone: "green" },
-  { id: "B-109", building: "Building B", floor: "Ground Floor", brand: "Available Unit", category: "Retail / Services", area: 65, units: 1, status: "available", badge: "+", tone: "green" },
-  { id: "B-110", building: "Building B", floor: "Ground Floor", brand: "Available Unit", category: "Retail / Services", area: 65, units: 1, status: "available", badge: "+", tone: "green" },
-  { id: "B-111", building: "Building B", floor: "Ground Floor", brand: "Available Unit", category: "Retail / Services", area: 65, units: 1, status: "available", badge: "+", tone: "green" },
-  { id: "B-112", building: "Building B", floor: "Ground Floor", brand: "Available Unit", category: "Retail / Services", area: 65, units: 1, status: "available", badge: "+", tone: "green" },
-  { id: "CR-B1-2", building: "Building B", floor: "Ground Floor", brand: "CR & Stairs", category: "Common Facility", area: 0, units: 1, status: "occupied", badge: "CR", tone: "blue", isUtility: true },
+  // Building 2 — 1st Floor / Ground Floor (16 cols: Robinsons 4U + Blank 1U + Sun Savings 1U + CR@7 + 8U + CR@16)
+  { id: "BCC2 GF-01", building: "Building 2", floor: "Ground Floor", brand: "Robinsons Supermarket", category: "Supermarket & Groceries", area: 255.6, units: 4, status: "occupied", badge: "RS", tone: "red", logo: brandLogos["Robinsons Supermarket"] },
+  { id: "BCC2 GF-05", building: "Building 2", floor: "Ground Floor", brand: "Leased Space", category: "Reserved / Leased", area: 63.9, units: 1, status: "reserved", badge: "LS", tone: "blue" },
+  { id: "BCC2 GF-06", building: "Building 2", floor: "Ground Floor", brand: "Sun Savings", category: "Bank & Consumer Finance", area: 63.9, units: 1, status: "occupied", badge: "SUN", tone: "sun", logo: brandLogos["Sun Savings"] },
+  { id: "CR-2-1F-1", building: "Building 2", floor: "Ground Floor", brand: "CR & Stairs", category: "Common Facility", area: 0, units: 1, status: "occupied", badge: "CR", tone: "blue", isUtility: true },
+  { id: "BCC2 GF-08", building: "Building 2", floor: "Ground Floor", brand: "Leased Space", category: "Reserved / Leased", area: 58.27, units: 1, status: "reserved", badge: "LS", tone: "blue" },
+  { id: "BCC2 GF-09", building: "Building 2", floor: "Ground Floor", brand: "Available Unit", category: "Retail / Dining", area: 54.41, units: 1, status: "available", badge: "+", tone: "green" },
+  { id: "BCC2 GF-10", building: "Building 2", floor: "Ground Floor", brand: "Leased Space", category: "Reserved / Leased", area: 247.09, units: 6, status: "reserved", badge: "LS", tone: "blue" },
+  { id: "CR-2-1F-2", building: "Building 2", floor: "Ground Floor", brand: "CR & Stairs", category: "Common Facility", area: 0, units: 1, status: "occupied", badge: "CR", tone: "blue", isUtility: true },
 
-  // Building B — 2nd Floor (12 vacant units + 2 CR & Stairs cores = 14 bays)
-  { id: "B-201", building: "Building B", floor: "Second Floor", brand: "Available Unit", category: "Office / Wellness", area: 65, units: 1, status: "available", badge: "+", tone: "green" },
-  { id: "B-202", building: "Building B", floor: "Second Floor", brand: "Available Unit", category: "Office / Wellness", area: 65, units: 1, status: "available", badge: "+", tone: "green" },
-  { id: "B-203", building: "Building B", floor: "Second Floor", brand: "Available Unit", category: "Office / Wellness", area: 65, units: 1, status: "available", badge: "+", tone: "green" },
-  { id: "B-204", building: "Building B", floor: "Second Floor", brand: "Available Unit", category: "Office / Wellness", area: 65, units: 1, status: "available", badge: "+", tone: "green" },
-  { id: "B-205", building: "Building B", floor: "Second Floor", brand: "Available Unit", category: "Office / Wellness", area: 65, units: 1, status: "available", badge: "+", tone: "green" },
-  { id: "B-206", building: "Building B", floor: "Second Floor", brand: "Available Unit", category: "Office / Wellness", area: 65, units: 1, status: "available", badge: "+", tone: "green" },
-  { id: "CR-B2-1", building: "Building B", floor: "Second Floor", brand: "CR & Stairs", category: "Common Facility", area: 0, units: 1, status: "occupied", badge: "CR", tone: "blue", isUtility: true },
-  { id: "B-207", building: "Building B", floor: "Second Floor", brand: "Available Unit", category: "Office / Retail", area: 65, units: 1, status: "available", badge: "+", tone: "green" },
-  { id: "B-208", building: "Building B", floor: "Second Floor", brand: "Available Unit", category: "Office / Retail", area: 65, units: 1, status: "available", badge: "+", tone: "green" },
-  { id: "B-209", building: "Building B", floor: "Second Floor", brand: "Available Unit", category: "Office / Retail", area: 65, units: 1, status: "available", badge: "+", tone: "green" },
-  { id: "B-210", building: "Building B", floor: "Second Floor", brand: "Available Unit", category: "Office / Retail", area: 65, units: 1, status: "available", badge: "+", tone: "green" },
-  { id: "B-211", building: "Building B", floor: "Second Floor", brand: "Available Unit", category: "Office / Retail", area: 65, units: 1, status: "available", badge: "+", tone: "green" },
-  { id: "B-212", building: "Building B", floor: "Second Floor", brand: "Available Unit", category: "Office / Retail", area: 65, units: 1, status: "available", badge: "+", tone: "green" },
-  { id: "CR-B2-2", building: "Building B", floor: "Second Floor", brand: "CR & Stairs", category: "Common Facility", area: 0, units: 1, status: "occupied", badge: "CR", tone: "blue", isUtility: true },
+  // Building 2 — 2nd Floor (16 cols: 6U + CR@7 + 8U + CR@16 under LandBank end)
+  { id: "BCC2 SF-01", building: "Building 2", floor: "Second Floor", brand: "Available Unit", category: "Office / Wellness", area: 63.9, units: 1, status: "available", badge: "+", tone: "green" },
+  { id: "BCC2 SF-02", building: "Building 2", floor: "Second Floor", brand: "Available Unit", category: "Office / Wellness", area: 63.9, units: 1, status: "available", badge: "+", tone: "green" },
+  { id: "BCC2 SF-03", building: "Building 2", floor: "Second Floor", brand: "Available Unit", category: "Office / Wellness", area: 63.9, units: 1, status: "available", badge: "+", tone: "green" },
+  { id: "BCC2 SF-04", building: "Building 2", floor: "Second Floor", brand: "Available Unit", category: "Office / Wellness", area: 63.9, units: 1, status: "available", badge: "+", tone: "green" },
+  { id: "BCC2 SF-06", building: "Building 2", floor: "Second Floor", brand: "Available Unit", category: "Office / Retail", area: 63.9, units: 1, status: "available", badge: "+", tone: "green" },
+  { id: "BCC2 SF-07", building: "Building 2", floor: "Second Floor", brand: "Available Unit", category: "Office / Retail", area: 61.97, units: 1, status: "available", badge: "+", tone: "green" },
+  { id: "CR-2-2F-1", building: "Building 2", floor: "Second Floor", brand: "CR & Stairs", category: "Common Facility", area: 0, units: 1, status: "occupied", badge: "CR", tone: "blue", isUtility: true },
+  { id: "BCC2 SF-08", building: "Building 2", floor: "Second Floor", brand: "Available Unit", category: "Office / Retail", area: 58.27, units: 1, status: "available", badge: "+", tone: "green" },
+  { id: "BCC2 SF-09", building: "Building 2", floor: "Second Floor", brand: "Available Unit", category: "Office / Retail", area: 54.41, units: 1, status: "available", badge: "+", tone: "green" },
+  { id: "BCC2 SF-10", building: "Building 2", floor: "Second Floor", brand: "Available Unit", category: "Office / Retail", area: 50.63, units: 1, status: "available", badge: "+", tone: "green" },
+  { id: "BCC2 SF-11", building: "Building 2", floor: "Second Floor", brand: "Available Unit", category: "Office / Retail", area: 46.83, units: 1, status: "available", badge: "+", tone: "green" },
+  { id: "BCC2 SF-12", building: "Building 2", floor: "Second Floor", brand: "Available Unit", category: "Office / Retail", area: 43.0, units: 1, status: "available", badge: "+", tone: "green" },
+  { id: "BCC2 SF-13", building: "Building 2", floor: "Second Floor", brand: "Available Unit", category: "Office / Retail", area: 39.3, units: 1, status: "available", badge: "+", tone: "green" },
+  { id: "BCC2 SF-14", building: "Building 2", floor: "Second Floor", brand: "Available Unit", category: "Office / Retail", area: 35.53, units: 1, status: "available", badge: "+", tone: "green" },
+  { id: "BCC2 SF-15", building: "Building 2", floor: "Second Floor", brand: "Available Unit", category: "Office / Retail", area: 31.8, units: 1, status: "available", badge: "+", tone: "green" },
+  { id: "CR-2-2F-2", building: "Building 2", floor: "Second Floor", brand: "CR & Stairs", category: "Common Facility", area: 0, units: 1, status: "occupied", badge: "CR", tone: "blue", isUtility: true },
 ];
 
 const presetBrands = [
@@ -184,28 +186,28 @@ const branchProfiles: Record<string, BranchProfile> = {
   "7-Eleven": {
     hours: "Open 24 Hours",
     days: "Monday – Sunday",
-    description: "24/7 convenience store at the Building A highway corner offering fresh snacks, beverages, bills payment, and everyday essentials.",
+    description: "24/7 convenience store at the Building 1 highway corner offering fresh snacks, beverages, bills payment, and everyday essentials.",
     photo: "./images/centrum-corner-7eleven.jpg",
     mapsQuery: "7-Eleven Bogo City Centrum Taytayan Bogo City Cebu",
   },
   "Rose Pharmacy": {
     hours: "8:00 AM – 8:00 PM",
     days: "Monday – Sunday",
-    description: "Trusted Philippine drugstore at Building A Ground Floor offering prescription medicines, OTC healthcare, and personal care items.",
+    description: "Trusted Philippine drugstore at Building 1 Ground Floor offering prescription medicines, OTC healthcare, and personal care items.",
     photo: "./images/centrum-night.jpg",
     mapsQuery: "Rose Pharmacy Bogo City Centrum Taytayan Bogo City Cebu",
   },
   "MR.DIY": {
     hours: "9:00 AM – 7:00 PM",
     days: "Monday – Sunday",
-    description: "Three-unit home improvement and variety anchor on Building A 2nd Floor carrying hardware, household goods, stationery, and everyday finds.",
+    description: "Five-unit home improvement and variety anchor on Building 1 2nd Floor carrying hardware, household goods, stationery, and everyday finds.",
     photo: "./images/centrum-night.jpg",
     mapsQuery: "MR.DIY Bogo City Centrum Taytayan Bogo City Cebu",
   },
   LandBank: {
     hours: "8:30 AM – 4:00 PM (ATM 24/7)",
     days: "Monday – Friday",
-    description: "Full-service Land Bank of the Philippines branch at Building A Ground Floor providing deposits, remittances, loans, and 24/7 ATM access.",
+    description: "Full-service Land Bank of the Philippines branch at Building 1 Ground Floor providing deposits, remittances, loans, and 24/7 ATM access.",
     photo: "./images/centrum-day-facade.jpg",
     mapsQuery: "LandBank Bogo City Centrum Taytayan Bogo City Cebu",
   },
@@ -219,56 +221,56 @@ const branchProfiles: Record<string, BranchProfile> = {
   "Robinsons Supermarket": {
     hours: "8:00 AM – 8:00 PM",
     days: "Monday – Sunday",
-    description: "Three-unit anchor grocery destination on Building B Ground Floor offering fresh produce, pantry staples, and household supplies.",
+    description: "Four-unit anchor grocery destination on Building 2 Ground Floor offering fresh produce, pantry staples, and household supplies.",
     photo: "./images/centrum-day-facade.jpg",
     mapsQuery: "Bogo City Centrum Taytayan Bogo City Cebu",
   },
   "Sun Savings": {
     hours: "8:00 AM – 5:00 PM",
     days: "Monday – Friday",
-    description: "Sun Savings Bank Bogo Branch-Lite Unit at Building B Ground Floor serving personal savings, salary loans, and business banking.",
+    description: "Sun Savings Bank Bogo Branch-Lite Unit at Building 2 Ground Floor serving personal savings, salary loans, and business banking.",
     photo: "./images/news-sunsavings.jpg",
     mapsQuery: "Sun Savings Bank Bogo City Centrum Taytayan Bogo City Cebu",
   },
   AFPSLAI: {
     hours: "8:00 AM – 5:00 PM",
     days: "Monday – Friday",
-    description: "Armed Forces and Police Savings & Loan Association satellite office on Building A 2nd Floor serving members across Northern Cebu.",
+    description: "Armed Forces and Police Savings & Loan Association satellite office on Building 1 2nd Floor serving members across Northern Cebu.",
     photo: "./images/news-afpslai.jpg",
     mapsQuery: "AFPSLAI Bogo City Centrum Taytayan Bogo City Cebu",
   },
   "Nuat Thai": {
     hours: "12:00 PM – 12:00 AM",
     days: "Monday – Sunday",
-    description: "Relaxing foot and body massage wellness studio on Building A 2nd Floor offering traditional Thai massage and aromatherapy.",
+    description: "Relaxing foot and body massage wellness studio on Building 1 2nd Floor offering traditional Thai massage and aromatherapy.",
     photo: "./images/promo-lifestyle.jpg",
     mapsQuery: "Nuat Thai Bogo City Centrum Taytayan Bogo City Cebu",
   },
   DermaSure: {
     hours: "9:00 AM – 6:00 PM",
     days: "Monday – Saturday",
-    description: "DermaSure Medical Aesthetics and Wellness Center on Building A 2nd Floor offering dermatological care and skin wellness treatments.",
+    description: "DermaSure Medical Aesthetics and Wellness Center on Building 1 2nd Floor offering dermatological care and skin wellness treatments.",
     photo: "./images/centrum-day-facade.jpg",
     mapsQuery: "DermaSure Bogo City Centrum Taytayan Bogo City Cebu",
   },
   "LCTC Foundation, Inc.": {
     hours: "8:00 AM – 5:00 PM",
     days: "Monday – Friday",
-    description: "Community and educational foundation office located on Building A 2nd Floor serving Northern Cebu outreach and programs.",
+    description: "Community and educational foundation office located on Building 1 2nd Floor serving Northern Cebu outreach and programs.",
     photo: "./images/news-lctc.jpg",
     mapsQuery: "LCTC Foundation Bogo City Centrum Taytayan Bogo City Cebu",
   },
   "Optical Clinic": {
     hours: "9:00 AM – 6:00 PM",
     days: "Monday – Sunday",
-    description: "Optical and eyewear clinic located on Building A Ground Floor beside Rose Pharmacy offering eye exams, prescription glasses, and lenses.",
+    description: "Optical and eyewear clinic located on Building 1 Ground Floor beside Rose Pharmacy offering eye exams, prescription glasses, and lenses.",
     photo: "./images/centrum-day-facade.jpg",
     mapsQuery: "Optical Clinic Bogo City Centrum Taytayan Bogo City Cebu",
   },
   "BPO Company": {
     hours: "24/7 Corporate Operations",
     days: "Monday – Sunday",
-    description: "Three-unit corporate BPO and office operations hub located on Building A 2nd Floor.",
+    description: "Corporate BPO and office operations hub located on Building 1 2nd Floor.",
     photo: "./images/centrum-day-facade.jpg",
     mapsQuery: "Bogo City Centrum Taytayan Bogo City Cebu",
   },
@@ -285,7 +287,7 @@ const spaceCategories: { title: string; subtitle: string; tag: string; image: st
   {
     title: "Banking & Financial",
     subtitle: "Trusted institutions & remittance",
-    tag: "Building B",
+    tag: "Building 2",
     image: "./images/centrum-day-facade.jpg",
     filter: "Banking & Pawn",
   },
@@ -399,7 +401,7 @@ export default function Home() {
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
   }, []);
-  const [selectedLotId, setSelectedLotId] = useState("A-101");
+  const [selectedLotId, setSelectedLotId] = useState("BCC1 GF-01");
   // (2026-07-13) Modal state for clicked business; null on load so zero sticky outline
   const [activeStoreLot, setActiveStoreLot] = useState<Lot | null>(null);
   const [menuOpen, setMenuOpen] = useState(false);
@@ -529,7 +531,7 @@ export default function Home() {
     const occupied = leasableLots.filter(lot => lot.status === "occupied");
     return occupied.filter(lot => {
       if (activeFilter === "All Brands") return true;
-      if (activeFilter === "Building A" || activeFilter === "Building B") return lot.building === activeFilter;
+      if (activeFilter === "Building 1" || activeFilter === "Building 2") return lot.building === activeFilter;
       if (activeFilter === "Banking & Pawn") return /bank|pawn|remittance|finance|savings/i.test(lot.category);
       if (activeFilter === "Convenience & Pharmacy") return /convenience|pharmacy|health|supermarket|dermatology|eyewear/i.test(lot.category);
       return /retail|wellness|massage|improvement|community|education|office|bpo|dining/i.test(lot.category);
@@ -746,7 +748,7 @@ export default function Home() {
                 <div className="pillar-icon icon-sky"><Car size={21} /></div>
                 <div>
                   <h3>Central Parking Plaza</h3>
-                  <p>Wide customer parking bays directly between Building A &amp; B</p>
+                  <p>Wide customer parking bays directly between Building 1 &amp; 2</p>
                 </div>
               </div>
               <div className="pillar-item">
@@ -875,7 +877,7 @@ export default function Home() {
                 <div className="kicker-bar"><span /> PLAN YOUR PRESENCE</div>
                 <h2>2D Street-View Site Map</h2>
                 <p className="section-lede">
-                  Simple top-down guide to Building A, Building B, and parking. Click any store to view details, or
+                  Simple top-down guide to Building 1, Building 2, and parking. Click any store to view details, or
                   click one or more green Vacant squares to inquire for leasing.
                 </p>
               </div>
@@ -932,16 +934,19 @@ export default function Home() {
                       </div>
                     </div>
 
-                    {/* Right Side: Building A (2F + 1F), Central Parking, Building B (1F + 2F) */}
+                    {/* (2026-07-13) Uniform clean tile sizes across all floors, was tapered/variable heights */}
                     <div className="compound-column">
-                      {(floor === "All Floors" || floor === "Second Floor") && (
+                      {(floor === "All Floors" || floor === "Second Floor") && (() => {
+                        const b1SfLots = getWingFloorLots("Building 1", "Second Floor");
+                        const b1SfCols = b1SfLots.reduce((sum, l) => sum + l.units, 0);
+                        return (
                         <div className="wing-floor-block wing-a-2f">
                           <div className="wing-floor-head">
-                            <strong>BUILDING A · 2ND FLOOR</strong>
-                            <span>Upstairs Stores &amp; Offices</span>
+                            <strong>BUILDING 1 · 2ND FLOOR</strong>
+                            <span>Upstairs Stores &amp; Offices · 2 Open Units</span>
                           </div>
-                          <div className="unit-grid-12">
-                            {getWingFloorLots("Building A", "Second Floor").map(lot => {
+                          <div className="unit-grid-12" style={{ gridTemplateColumns: `repeat(${b1SfCols}, minmax(0, 1fr))` }}>
+                            {b1SfLots.map(lot => {
                               const isVacantSelected = selectedVacantIds.includes(lot.id);
                               if (lot.isUtility) {
                                 return (
@@ -952,6 +957,7 @@ export default function Home() {
                                 );
                               }
                               const shortLabel = lot.brand === "LCTC Foundation, Inc." ? "LCTC" : lot.brand;
+                              const shortCode = lot.id.replace(/^BCC\d\s+/, "");
                               return (
                                 <button
                                   key={lot.id}
@@ -970,7 +976,8 @@ export default function Home() {
                                   ) : lot.status === "available" ? (
                                     <>
                                       <strong className="vacant-title">{isVacantSelected ? "Selected" : "Vacant"}</strong>
-                                      <span className="vacant-id">{lot.id}</span>
+                                      <span className="vacant-id">{shortCode}</span>
+                                      <span className="vacant-area">{lot.area.toFixed(2)} sqm</span>
                                     </>
                                   ) : (
                                     <>
@@ -985,16 +992,20 @@ export default function Home() {
                             })}
                           </div>
                         </div>
-                      )}
+                        );
+                      })()}
 
-                      {(floor === "All Floors" || floor === "Ground Floor") && (
+                      {(floor === "All Floors" || floor === "Ground Floor") && (() => {
+                        const b1GfLots = getWingFloorLots("Building 1", "Ground Floor");
+                        const b1GfCols = b1GfLots.reduce((sum, l) => sum + l.units, 0);
+                        return (
                         <div className="wing-floor-block wing-a-1f">
                           <div className="wing-floor-head">
-                            <strong>BUILDING A · 1ST FLOOR (GROUND)</strong>
-                            <span>Exit Side · Facing Parking</span>
+                            <strong>BUILDING 1 · 1ST FLOOR (GROUND)</strong>
+                            <span>Exit Side · 2 Open Units</span>
                           </div>
-                          <div className="unit-grid-12">
-                            {getWingFloorLots("Building A", "Ground Floor").map(lot => {
+                          <div className="unit-grid-12" style={{ gridTemplateColumns: `repeat(${b1GfCols}, minmax(0, 1fr))` }}>
+                            {b1GfLots.map(lot => {
                               const isVacantSelected = selectedVacantIds.includes(lot.id);
                               if (lot.isUtility) {
                                 return (
@@ -1005,6 +1016,7 @@ export default function Home() {
                                 );
                               }
                               const shortLabel = lot.brand === "Palawan Pawnshop" ? "Palawan" : lot.brand;
+                              const shortCode = lot.id.replace(/^BCC\d\s+/, "");
                               return (
                                 <button
                                   key={lot.id}
@@ -1023,7 +1035,8 @@ export default function Home() {
                                   ) : lot.status === "available" ? (
                                     <>
                                       <strong className="vacant-title">{isVacantSelected ? "Selected" : "Vacant"}</strong>
-                                      <span className="vacant-id">{lot.id}</span>
+                                      <span className="vacant-id">{shortCode}</span>
+                                      <span className="vacant-area">{lot.area.toFixed(2)} sqm</span>
                                     </>
                                   ) : (
                                     <>
@@ -1036,7 +1049,8 @@ export default function Home() {
                             })}
                           </div>
                         </div>
-                      )}
+                        );
+                      })()}
 
                       {/* (2026-07-13) Gray plant boxes without trees; last box spans to last CR */}
                       <div className="street-parking-corridor">
@@ -1049,28 +1063,28 @@ export default function Home() {
                           </div>
                         </div>
 
-                        {/* (2026-07-13) Aligned parking bays & plant boxes to 14-bay floor grid (6+1+3+1+3) */}
+                        {/* (2026-07-13) Aligned parking road gap to Col 7 CR & Stairs (6+1+4+1+5) */}
                         <div className="parking-asphalt-body">
                           <div className="parking-bay-grid-13">
                             <div className="parking-bay-group" style={{ gridColumn: "span 6" }}>
                               {Array.from({ length: 21 }).map((_, i) => <i key={i} />)}
                             </div>
                             <div className="parking-road-gap" style={{ gridColumn: "span 1" }} aria-hidden="true" />
-                            <div className="parking-bay-group" style={{ gridColumn: "span 3" }}>
-                              {Array.from({ length: 11 }).map((_, i) => <i key={i} />)}
+                            <div className="parking-bay-group" style={{ gridColumn: "span 4" }}>
+                              {Array.from({ length: 14 }).map((_, i) => <i key={i} />)}
                             </div>
                             <div className="parking-road-gap" style={{ gridColumn: "span 1" }} aria-hidden="true" />
-                            <div className="parking-bay-group" style={{ gridColumn: "span 3" }}>
-                              {Array.from({ length: 11 }).map((_, i) => <i key={i} />)}
+                            <div className="parking-bay-group" style={{ gridColumn: "span 5" }}>
+                              {Array.from({ length: 17 }).map((_, i) => <i key={i} />)}
                             </div>
                           </div>
 
                           <div className="median-grid-12">
                             <div className="plant-island" style={{ gridColumn: "span 6" }} aria-hidden="true" />
                             <div className="road-cutout" style={{ gridColumn: "span 1" }} aria-hidden="true" />
-                            <div className="plant-island" style={{ gridColumn: "span 3" }} aria-hidden="true" />
+                            <div className="plant-island" style={{ gridColumn: "span 4" }} aria-hidden="true" />
                             <div className="road-cutout" style={{ gridColumn: "span 1" }} aria-hidden="true" />
-                            <div className="plant-island" style={{ gridColumn: "span 3" }} aria-hidden="true" />
+                            <div className="plant-island" style={{ gridColumn: "span 5" }} aria-hidden="true" />
                           </div>
 
                           <div className="parking-bay-grid-13">
@@ -1078,25 +1092,28 @@ export default function Home() {
                               {Array.from({ length: 21 }).map((_, i) => <i key={i} />)}
                             </div>
                             <div className="parking-road-gap" style={{ gridColumn: "span 1" }} aria-hidden="true" />
-                            <div className="parking-bay-group" style={{ gridColumn: "span 3" }}>
-                              {Array.from({ length: 11 }).map((_, i) => <i key={i} />)}
+                            <div className="parking-bay-group" style={{ gridColumn: "span 4" }}>
+                              {Array.from({ length: 14 }).map((_, i) => <i key={i} />)}
                             </div>
                             <div className="parking-road-gap" style={{ gridColumn: "span 1" }} aria-hidden="true" />
-                            <div className="parking-bay-group" style={{ gridColumn: "span 3" }}>
-                              {Array.from({ length: 11 }).map((_, i) => <i key={i} />)}
+                            <div className="parking-bay-group" style={{ gridColumn: "span 5" }}>
+                              {Array.from({ length: 17 }).map((_, i) => <i key={i} />)}
                             </div>
                           </div>
                         </div>
                       </div>
 
-                      {(floor === "All Floors" || floor === "Ground Floor") && (
+                      {(floor === "All Floors" || floor === "Ground Floor") && (() => {
+                        const b2GfLots = getWingFloorLots("Building 2", "Ground Floor");
+                        const b2GfCols = b2GfLots.reduce((sum, l) => sum + l.units, 0);
+                        return (
                         <div className="wing-floor-block wing-b-1f">
                           <div className="wing-floor-head">
-                            <strong>BUILDING B · 1ST FLOOR (GROUND)</strong>
-                            <span>Main Entrance Side · Facing Parking</span>
+                            <strong>BUILDING 2 · 1ST FLOOR (GROUND)</strong>
+                            <span>Main Entrance Side · 1 Open Unit</span>
                           </div>
-                          <div className="unit-grid-12">
-                            {getWingFloorLots("Building B", "Ground Floor").map(lot => {
+                          <div className="unit-grid-12 unit-grid-uniform" style={{ gridTemplateColumns: `repeat(${b2GfCols}, minmax(0, 1fr))` }}>
+                            {b2GfLots.map(lot => {
                               const isVacantSelected = selectedVacantIds.includes(lot.id);
                               if (lot.isUtility) {
                                 return (
@@ -1106,6 +1123,7 @@ export default function Home() {
                                   </div>
                                 );
                               }
+                              const shortCode = lot.id.replace(/^BCC\d\s+/, "");
                               return (
                                 <button
                                   key={lot.id}
@@ -1121,10 +1139,16 @@ export default function Home() {
                                       <img className="unit-logo-img" src={lot.logo} alt={lot.brand} />
                                       <span className="unit-sub">{lot.brand}</span>
                                     </>
-                                  ) : (
+                                  ) : lot.status === "available" ? (
                                     <>
                                       <strong className="vacant-title">{isVacantSelected ? "Selected" : "Vacant"}</strong>
-                                      <span className="vacant-id">{lot.id}</span>
+                                      <span className="vacant-id">{shortCode}</span>
+                                      <span className="vacant-area">{lot.area.toFixed(2)} sqm</span>
+                                    </>
+                                  ) : (
+                                    <>
+                                      <strong className="unit-name-text">{lot.brand}</strong>
+                                      <span className="unit-sub">{lot.units} {lot.units === 1 ? "Unit" : "Units"}</span>
                                     </>
                                   )}
                                 </button>
@@ -1132,16 +1156,20 @@ export default function Home() {
                             })}
                           </div>
                         </div>
-                      )}
+                        );
+                      })()}
 
-                      {(floor === "All Floors" || floor === "Second Floor") && (
+                      {(floor === "All Floors" || floor === "Second Floor") && (() => {
+                        const b2SfLots = getWingFloorLots("Building 2", "Second Floor");
+                        const b2SfCols = b2SfLots.reduce((sum, l) => sum + l.units, 0);
+                        return (
                         <div className="wing-floor-block wing-b-2f">
                           <div className="wing-floor-head">
-                            <strong>BUILDING B · 2ND FLOOR</strong>
-                            <span>All 12 Units Vacant · Click 1 or Multiple Units to Lease</span>
+                            <strong>BUILDING 2 · 2ND FLOOR</strong>
+                            <span>14 Units Open · Click 1 or Multiple Units to Lease</span>
                           </div>
-                          <div className="unit-grid-12">
-                            {getWingFloorLots("Building B", "Second Floor").map(lot => {
+                          <div className="unit-grid-12 unit-grid-uniform" style={{ gridTemplateColumns: `repeat(${b2SfCols}, minmax(0, 1fr))` }}>
+                            {b2SfLots.map(lot => {
                               const isVacantSelected = selectedVacantIds.includes(lot.id);
                               if (lot.isUtility) {
                                 return (
@@ -1151,6 +1179,7 @@ export default function Home() {
                                   </div>
                                 );
                               }
+                              const shortCode = lot.id.replace(/^BCC\d\s+/, "");
                               return (
                                 <button
                                   key={lot.id}
@@ -1162,13 +1191,15 @@ export default function Home() {
                                 >
                                   {isVacantSelected && <span className="picked-check"><Check size={11} /></span>}
                                   <strong className="vacant-title">{isVacantSelected ? "Selected" : "Vacant"}</strong>
-                                  <span className="vacant-id">{lot.id}</span>
+                                  <span className="vacant-id">{shortCode}</span>
+                                  <span className="vacant-area">{lot.area.toFixed(2)} sqm</span>
                                 </button>
                               );
                             })}
                           </div>
                         </div>
-                      )}
+                        );
+                      })()}
                     </div>
                   </div>
                 </div>
@@ -1181,8 +1212,8 @@ export default function Home() {
                         {selectedVacantLots.length} Open {selectedVacantLots.length === 1 ? "Unit" : "Units"} Selected
                       </strong>
                       <span>
-                        {selectedVacantLots.map(l => l.id).join(" + ")} · Est.{" "}
-                        {selectedVacantLots.reduce((sum, l) => sum + l.area, 0)} sqm total
+                        {selectedVacantLots.map(l => l.id).join(" + ")} ·{" "}
+                        {selectedVacantLots.reduce((sum, l) => sum + l.area, 0).toFixed(2)} sqm total
                       </span>
                     </div>
                     <div className="vacant-selection-actions">
@@ -1194,7 +1225,7 @@ export default function Home() {
                         className="accent-button selection-inquire-btn"
                         onClick={() => {
                           const ids = selectedVacantLots.map(l => l.id).join(", ");
-                          const totalSqm = selectedVacantLots.reduce((sum, l) => sum + l.area, 0);
+                          const totalSqm = selectedVacantLots.reduce((sum, l) => sum + l.area, 0).toFixed(2);
                           openInquiry(
                             `Multi-Unit Leasing Inquiry (${ids})`,
                             `${selectedVacantLots.length} ${selectedVacantLots.length === 1 ? "Unit" : "Units"}: ${ids} (Est. ${totalSqm} sqm)`,
@@ -1352,8 +1383,8 @@ export default function Home() {
               {(
                 [
                   "All Brands",
-                  "Building A",
-                  "Building B",
+                  "Building 1",
+                  "Building 2",
                   "Banking & Pawn",
                   "Convenience & Pharmacy",
                   "Retail & Wellness",
@@ -1374,15 +1405,16 @@ export default function Home() {
             {activeFilter === "Available Slots" ? (
               <div className="vacant-summary-grid">
                 {[
-                  { building: "Building A" as Building, floor: "Ground Floor" as Floor, label: "Building A · 1st Floor" },
-                  { building: "Building B" as Building, floor: "Ground Floor" as Floor, label: "Building B · 1st Floor" },
-                  { building: "Building B" as Building, floor: "Second Floor" as Floor, label: "Building B · 2nd Floor" },
+                  { building: "Building 1" as Building, floor: "Ground Floor" as Floor, label: "Building 1 · Ground Floor" },
+                  { building: "Building 1" as Building, floor: "Second Floor" as Floor, label: "Building 1 · 2nd Floor" },
+                  { building: "Building 2" as Building, floor: "Ground Floor" as Floor, label: "Building 2 · Ground Floor" },
+                  { building: "Building 2" as Building, floor: "Second Floor" as Floor, label: "Building 2 · 2nd Floor" },
                 ].map(group => {
                   const openUnits = leasableLots.filter(
                     l => l.status === "available" && l.building === group.building && l.floor === group.floor
                   );
                   if (openUnits.length === 0) return null;
-                  const unitCodes = openUnits.map(u => u.id).join(", ");
+                  const unitCodes = openUnits.map(u => `${u.id} (${u.area.toFixed(2)} sqm)`).join(", ");
                   return (
                     <div key={group.label} className="vacant-summary-card">
                       <div className="vacant-summary-top">
@@ -1560,73 +1592,107 @@ export default function Home() {
           </div>
         </section>
 
-        {/* Split Brand Navy CTA & Contact Details Band */}
-        <section className="cta-split-section">
-          <div className="cta-split-grid">
-            <div className="cta-split-left">
-              <img src="./images/centrum-night.jpg" alt="Bogo City Centrum at night" />
-              <div className="cta-split-scrim" />
-              <div className="cta-split-copy">
-                <div className="kicker-bar kicker-light"><span /> GET STARTED</div>
-                <h2>Let&apos;s Grow Your Brand in Northern Cebu</h2>
-                <p>
-                  Have a commercial space in mind? Connect with our leasing desk for floor plans, unit availability, and
-                  private site tours.
-                </p>
-                <button
-                  className="accent-button"
-                  onClick={() =>
-                    openInquiry(
-                      "Request Leasing Kit",
-                      "Leasing Kit & Floor Plans",
-                      "Hello Bogo City Centrum Leasing Team,\n\nPlease send me your official Leasing Kit, floor plans, and current list of open commercial units at Bogo City Centrum."
-                    )
-                  }
-                >
-                  Request Leasing Kit <ArrowRight size={16} />
-                </button>
+        {/* (2026-07-13) Revamped CTA band into framed card with high-contrast contact cards */}
+        <section className="cta-split-section section-space">
+          <div className="container">
+            <div className="cta-split-grid">
+              <div className="cta-split-left">
+                <img src="./images/centrum-night.jpg" alt="Bogo City Centrum at night" />
+                <div className="cta-split-scrim" />
+                <div className="cta-split-copy">
+                  <div className="kicker-bar kicker-light"><span /> GET STARTED</div>
+                  <h2>Let&apos;s Grow Your Brand in Northern Cebu</h2>
+                  <p>
+                    Have a commercial space in mind? Connect with our leasing desk for floor plans, unit availability, and
+                    private site tours.
+                  </p>
+                  <div className="cta-action-row">
+                    <button
+                      type="button"
+                      className="accent-button"
+                      onClick={() =>
+                        openInquiry(
+                          "Request Leasing Kit",
+                          "Leasing Kit & Floor Plans",
+                          "Hello Bogo City Centrum Leasing Team,\n\nPlease send me your official Leasing Kit, floor plans, and current list of open commercial units at Bogo City Centrum."
+                        )
+                      }
+                    >
+                      Request Leasing Kit <ArrowRight size={16} />
+                    </button>
+                    <button
+                      type="button"
+                      className="cta-ghost-button"
+                      onClick={() =>
+                        openInquiry(
+                          "Schedule Private Site Tour",
+                          "Site Visit Request",
+                          "Hello Bogo City Centrum Team,\n\nI would like to schedule a site tour to inspect available units in Building 1 and Building 2."
+                        )
+                      }
+                    >
+                      Schedule Site Tour
+                    </button>
+                  </div>
+                  <div className="cta-availability-note">
+                    <span className="cta-live-dot" /> {availableCount} Open Commercial Units · Building 1 &amp; Building 2
+                  </div>
+                </div>
               </div>
-            </div>
-            <div className="cta-split-right">
-              <button
-                type="button"
-                className="contact-detail-item contact-detail-btn"
-                onClick={() =>
-                  openInquiry(
-                    "Callback / Phone Inquiry",
-                    "Leasing Desk Contact",
-                    "Hello Bogo City Centrum Team,\n\nPlease give me a call regarding commercial leasing opportunities at Bogo City Centrum."
-                  )
-                }
-              >
-                <div className="contact-icon"><Phone size={18} /></div>
-                <div>
-                  <strong>+63 32 255 0880</strong>
-                  <span>Mon – Sat, 9:00 AM – 6:00 PM</span>
+
+              <div className="cta-split-right">
+                <div className="cta-contact-head">
+                  <span className="cta-contact-eyebrow">DIRECT CONTACTS</span>
+                  <h3>Speak With Our Team</h3>
                 </div>
-              </button>
-              <button
-                type="button"
-                className="contact-detail-item contact-detail-btn"
-                onClick={() =>
-                  openInquiry(
-                    "Email Contact Inquiry",
-                    "Direct Message to info@bainestdigital.com",
-                    "Hello Bogo City Centrum Team,\n\nI have a question regarding leasing and business spaces at Bogo City Centrum."
-                  )
-                }
-              >
-                <div className="contact-icon"><Mail size={18} /></div>
-                <div>
-                  <strong>info@bainestdigital.com</strong>
-                  <span>Click to send us a message directly</span>
-                </div>
-              </button>
-              <div className="contact-detail-item">
-                <div className="contact-icon"><MapPin size={18} /></div>
-                <div>
-                  <strong>Taytayan, Bogo City</strong>
-                  <span>Cebu 6010, Philippines</span>
+                <div className="cta-contact-list">
+                  <a href="tel:+639758187101" className="contact-detail-item contact-detail-btn">
+                    <div className="contact-icon contact-icon-green"><Phone size={18} /></div>
+                    <div className="contact-detail-body">
+                      <span className="contact-role-tag role-leasing">Leasing · Sherylou</span>
+                      <strong>+63 975 818 7101</strong>
+                    </div>
+                    <span className="contact-card-arrow"><ArrowRight size={15} /></span>
+                  </a>
+                  <a href="tel:09204417517" className="contact-detail-item contact-detail-btn">
+                    <div className="contact-icon"><Phone size={18} /></div>
+                    <div className="contact-detail-body">
+                      <span className="contact-role-tag">Building Admin · Mariane Cañastra</span>
+                      <strong>0920 441 7517</strong>
+                    </div>
+                    <span className="contact-card-arrow"><ArrowRight size={15} /></span>
+                  </a>
+                  <button
+                    type="button"
+                    className="contact-detail-item contact-detail-btn"
+                    onClick={() =>
+                      openInquiry(
+                        "Email Contact Inquiry",
+                        "Direct Message to info@bainestdigital.com",
+                        "Hello Bogo City Centrum Team,\n\nI have a question regarding leasing and business spaces at Bogo City Centrum."
+                      )
+                    }
+                  >
+                    <div className="contact-icon"><Mail size={18} /></div>
+                    <div className="contact-detail-body">
+                      <span className="contact-role-tag">Send a Direct Message</span>
+                      <strong>info@bainestdigital.com</strong>
+                    </div>
+                    <span className="contact-card-arrow"><ArrowRight size={15} /></span>
+                  </button>
+                  <a
+                    href="https://www.google.com/maps/search/?api=1&query=Bogo+City+Centrum+Taytayan+Bogo+City+Cebu"
+                    target="_blank"
+                    rel="noreferrer"
+                    className="contact-detail-item contact-detail-btn"
+                  >
+                    <div className="contact-icon"><MapPin size={18} /></div>
+                    <div className="contact-detail-body">
+                      <span className="contact-role-tag">Taytayan, Bogo City</span>
+                      <strong>Cebu 6010, Philippines</strong>
+                    </div>
+                    <span className="contact-card-arrow"><ExternalLink size={14} /></span>
+                  </a>
                 </div>
               </div>
             </div>
@@ -1691,19 +1757,13 @@ export default function Home() {
           </div>
           <div>
             <h4>Contact Us</h4>
-            <button
-              type="button"
-              className="footer-contact-btn"
-              onClick={() =>
-                openInquiry(
-                  "Contact Inquiry",
-                  "General Contact",
-                  "Hello Bogo City Centrum Team,\n\nI would like to get in touch regarding Bogo City Centrum."
-                )
-              }
-            >
-              <Phone size={14} /> +63 32 255 0880
-            </button>
+            {/* (2026-07-13) Added official Leasing & Admin numbers in footer, was placeholder */}
+            <a href="tel:+639758187101" className="footer-contact-btn">
+              <Phone size={14} /> Leasing (Sherylou): +63 975 818 7101
+            </a>
+            <a href="tel:09204417517" className="footer-contact-btn">
+              <Phone size={14} /> Admin (Mariane Cañastra): 0920 441 7517
+            </a>
             <button
               type="button"
               className="footer-contact-btn"
@@ -1901,7 +1961,9 @@ export default function Home() {
               </label>
 
               <div className="inquiry-form-footer">
-                <span className="inquiry-recipient-note">Sends directly to info@bainestdigital.com</span>
+                <span className="inquiry-recipient-note">
+                  Sends to info@bainestdigital.com · Call Leasing: +63 975 818 7101
+                </span>
                 <div className="inquiry-form-actions">
                   <button type="button" className="store-close-secondary" onClick={() => setInquiryModal(null)}>
                     Cancel
