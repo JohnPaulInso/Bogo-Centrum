@@ -1074,15 +1074,14 @@ export default function Home() {
                 <MapPin size={14} />
                 <span>TAYTAYAN, BOGO CITY, CEBU</span>
               </div>
-              {/* (2026-07-13) Line-broke "for" onto line 3 so headline stays clear of building */}
+              {/* (2026-07-13) Updated hero headline & subtitle to Lifestyle Mall of the North */}
               <h1>
-                Northern Cebu&apos;s<br />
-                <span className="hero-accent">Commercial Hub</span><br />
-                for Everyday Brands
+                The<br />
+                <span className="hero-accent">Lifestyle Mall</span><br />
+                of the North
               </h1>
               <p className="hero-subtitle">
-                Shopping, healthcare, banking, dining, and essential services united across two parallel commercial
-                wings with wide central parking.
+                A growing destination for shopping, healthcare, banking, and everyday essentials in Northern Cebu.
               </p>
               <div className="hero-cta-row">
                 <button className="accent-button hero-primary-cta" onClick={() => scrollTo("map")}>
