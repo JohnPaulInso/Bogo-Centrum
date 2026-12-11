@@ -10,6 +10,7 @@ import {
   ChevronDown,
   Clock,
   ExternalLink,
+  Globe,
   Landmark,
   Mail,
   MapPin,
@@ -86,28 +87,31 @@ const carouselBrands = [
   { name: "LCTC Foundation, Inc.", logo: "./images/logos/lctc-foundation.png", lotId: "BCC1 SF-11" },
 ];
 
-// (2026-07-13) Set GF-03 to 1U, MR.DIY aligned over Rose, SF-06 replaces DermaSure, CR@Col 7
+// (2026-07-13) Added Proweaver & Katipunan Bank from official tenant directory sheet
 const seedLots: Lot[] = [
-  // Building 1 — 2nd Floor (17 cols: MR.DIY 5U + SF-06 1U + CR@7 + 9U + CR@17)
+  // Building 1 — 2nd Floor (17 cols: MR.DIY 5U + SF-06 1U + CR@7 + Proweaver 2U + AI Dental 1U + AFPSLAI 1U + Nuat Thai 1U + Asialink 1U + LCTC 1U + P-Planet 1U + SF-12 1U + CR@17)
   { id: "BCC1 SF-01", building: "Building 1", floor: "Second Floor", brand: "MR.DIY", category: "Home Improvement & Variety", area: 362, units: 5, status: "occupied", badge: "MR", tone: "yellow", logo: brandLogos["MR.DIY"] },
   { id: "BCC1 SF-06", building: "Building 1", floor: "Second Floor", brand: "Available Unit", category: "Office / Retail", area: 72.4, units: 1, status: "available", badge: "+", tone: "green" },
   { id: "CR-1-2F-1", building: "Building 1", floor: "Second Floor", brand: "CR & Stairs", category: "Common Facility", area: 0, units: 1, status: "occupied", badge: "CR", tone: "blue", isUtility: true },
-  { id: "BCC1 SF-08", building: "Building 1", floor: "Second Floor", brand: "BPO Company", category: "Corporate / BPO Office", area: 195, units: 5, status: "occupied", badge: "BPO", tone: "blue" },
+  { id: "BCC1 SF-07", building: "Building 1", floor: "Second Floor", brand: "Proweaver", category: "BPO & Web Design Office", area: 138.68, units: 2, status: "occupied", badge: "PW", tone: "blue" },
+  { id: "BCC1 SF-08", building: "Building 1", floor: "Second Floor", brand: "AI Dental Clinic", category: "Dental & Oral Care Clinic", area: 65, units: 1, status: "occupied", badge: "AD", tone: "teal" },
   { id: "BCC1 SF-09", building: "Building 1", floor: "Second Floor", brand: "AFPSLAI", category: "Financial & Savings Association", area: 62, units: 1, status: "occupied", badge: "AF", tone: "teal", logo: brandLogos["AFPSLAI"] },
   { id: "BCC1 SF-10", building: "Building 1", floor: "Second Floor", brand: "Nuat Thai", category: "Foot & Body Massage Wellness", area: 56, units: 1, status: "occupied", badge: "NT", tone: "teal", logo: brandLogos["Nuat Thai"] },
+  { id: "BCC1 SF-10B", building: "Building 1", floor: "Second Floor", brand: "Asialink", category: "Finance & Lending Office", area: 54, units: 1, status: "occupied", badge: "AL", tone: "blue" },
   { id: "BCC1 SF-11", building: "Building 1", floor: "Second Floor", brand: "LCTC Foundation, Inc.", category: "Community & Education", area: 52, units: 1, status: "occupied", badge: "LC", tone: "blue", logo: brandLogos["LCTC Foundation, Inc."] },
+  { id: "BCC1 SF-11B", building: "Building 1", floor: "Second Floor", brand: "P-Planet Play House", category: "Family Indoor Playground", area: 60, units: 1, status: "occupied", badge: "PP", tone: "green" },
   { id: "BCC1 SF-12", building: "Building 1", floor: "Second Floor", brand: "Available Unit", category: "Office / Wellness", area: 47.12, units: 1, status: "available", badge: "+", tone: "green" },
   { id: "CR-1-2F-2", building: "Building 1", floor: "Second Floor", brand: "CR & Stairs", category: "Common Facility", area: 0, units: 1, status: "occupied", badge: "CR", tone: "blue", isUtility: true },
 
-  // Building 1 — 1st Floor / Ground Floor (17 cols: 7-11 2U + GF-03 1U + Rose 2U + Optical 1U + CR@7 + 9U + CR@17)
+  // Building 1 — 1st Floor / Ground Floor (17 cols: 7-11 2U + GF-03 1U + Rose 2U + Celebrity Optical 1U + CR@7 + GF-07 1U + Palawan 1U + Northmed 3U + LandBank 4U + CR@17)
   { id: "BCC1 GF-01", building: "Building 1", floor: "Ground Floor", brand: "7-Eleven", category: "Convenience Store", area: 138.68, units: 2, status: "occupied", badge: "7", tone: "red", logo: brandLogos["7-Eleven"] },
   { id: "BCC1 GF-03", building: "Building 1", floor: "Ground Floor", brand: "Available Unit", category: "Retail / F&B", area: 95.54, units: 1, status: "available", badge: "+", tone: "green" },
   { id: "BCC1 GF-04", building: "Building 1", floor: "Ground Floor", brand: "Rose Pharmacy", category: "Pharmacy & Health", area: 138.68, units: 2, status: "occupied", badge: "R", tone: "rose", logo: brandLogos["Rose Pharmacy"] },
-  { id: "BCC1 GF-06", building: "Building 1", floor: "Ground Floor", brand: "Optical Clinic", category: "Eyewear & Eye Care Clinic", area: 69.34, units: 1, status: "occupied", badge: "OC", tone: "teal" },
+  { id: "BCC1 GF-06", building: "Building 1", floor: "Ground Floor", brand: "Celebrity Optical", category: "Eyewear & Eye Care Clinic", area: 69.34, units: 1, status: "occupied", badge: "CO", tone: "teal" },
   { id: "CR-1-1F-1", building: "Building 1", floor: "Ground Floor", brand: "CR & Stairs", category: "Common Facility", area: 0, units: 1, status: "occupied", badge: "CR", tone: "blue", isUtility: true },
   { id: "BCC1 GF-07", building: "Building 1", floor: "Ground Floor", brand: "Available Unit", category: "Retail / Services", area: 69.34, units: 1, status: "available", badge: "+", tone: "green" },
   { id: "BCC1 GF-08", building: "Building 1", floor: "Ground Floor", brand: "Palawan Pawnshop", category: "Remittance, Pawn & Money Transfer", area: 69.34, units: 1, status: "occupied", badge: "P", tone: "yellow", logo: brandLogos["Palawan Pawnshop"] },
-  { id: "BCC1 GF-08B", building: "Building 1", floor: "Ground Floor", brand: "Leased Space", category: "Reserved / Leased", area: 195, units: 3, status: "reserved", badge: "LS", tone: "blue" },
+  { id: "BCC1 GF-08B", building: "Building 1", floor: "Ground Floor", brand: "Northmed", category: "Renal Dialysis & Medical Care", area: 208.02, units: 3, status: "occupied", badge: "NM", tone: "teal" },
   { id: "BCC1 GF-09", building: "Building 1", floor: "Ground Floor", brand: "LandBank", category: "Banking & Financial Services", area: 208.02, units: 4, status: "occupied", badge: "LB", tone: "blue", logo: brandLogos["LandBank"] },
   { id: "CR-1-1F-2", building: "Building 1", floor: "Ground Floor", brand: "CR & Stairs", category: "Common Facility", area: 0, units: 1, status: "occupied", badge: "CR", tone: "blue", isUtility: true },
 
@@ -116,7 +120,7 @@ const seedLots: Lot[] = [
   { id: "BCC2 GF-05", building: "Building 2", floor: "Ground Floor", brand: "Leased Space", category: "Reserved / Leased", area: 63.9, units: 1, status: "reserved", badge: "LS", tone: "blue" },
   { id: "BCC2 GF-06", building: "Building 2", floor: "Ground Floor", brand: "Sun Savings", category: "Bank & Consumer Finance", area: 63.9, units: 1, status: "occupied", badge: "SUN", tone: "sun", logo: brandLogos["Sun Savings"] },
   { id: "CR-2-1F-1", building: "Building 2", floor: "Ground Floor", brand: "CR & Stairs", category: "Common Facility", area: 0, units: 1, status: "occupied", badge: "CR", tone: "blue", isUtility: true },
-  { id: "BCC2 GF-08", building: "Building 2", floor: "Ground Floor", brand: "Leased Space", category: "Reserved / Leased", area: 58.27, units: 1, status: "reserved", badge: "LS", tone: "blue" },
+  { id: "BCC2 GF-08", building: "Building 2", floor: "Ground Floor", brand: "Katipunan Bank", category: "Banking & Financial Services", area: 58.27, units: 1, status: "occupied", badge: "KB", tone: "blue" },
   { id: "BCC2 GF-09", building: "Building 2", floor: "Ground Floor", brand: "Available Unit", category: "Retail / Dining", area: 54.41, units: 1, status: "available", badge: "+", tone: "green" },
   { id: "BCC2 GF-10", building: "Building 2", floor: "Ground Floor", brand: "Leased Space", category: "Reserved / Leased", area: 247.09, units: 6, status: "reserved", badge: "LS", tone: "blue" },
   { id: "CR-2-1F-2", building: "Building 2", floor: "Ground Floor", brand: "CR & Stairs", category: "Common Facility", area: 0, units: 1, status: "occupied", badge: "CR", tone: "blue", isUtility: true },
@@ -143,9 +147,14 @@ const seedLots: Lot[] = [
 const presetBrands = [
   "7-Eleven",
   "Rose Pharmacy",
+  "Celebrity Optical",
+  "Northmed",
   "MR.DIY",
-  "DermaSure",
-  "BPO Company",
+  "Proweaver",
+  "Katipunan Bank",
+  "Asialink",
+  "AI Dental Clinic",
+  "P-Planet Play House",
   "Robinsons Supermarket",
   "Palawan Pawnshop",
   "Nuat Thai",
@@ -158,26 +167,38 @@ const presetBrands = [
 ];
 
 const brandDetails: Record<string, { category: string; area: number; badge: string; tone: string; logo?: string }> = {
-  "7-Eleven": { category: "Convenience Store", area: 130, badge: "7", tone: "red", logo: brandLogos["7-Eleven"] },
-  "Rose Pharmacy": { category: "Pharmacy & Health", area: 65, badge: "R", tone: "rose", logo: brandLogos["Rose Pharmacy"] },
-  "Palawan Pawnshop": { category: "Remittance, Pawn & Money Transfer", area: 65, badge: "P", tone: "yellow", logo: brandLogos["Palawan Pawnshop"] },
-  "Nuat Thai": { category: "Foot & Body Massage Wellness", area: 72, badge: "NT", tone: "teal", logo: brandLogos["Nuat Thai"] },
-  "Sun Savings": { category: "Bank & Consumer Finance", area: 65, badge: "SUN", tone: "sun", logo: brandLogos["Sun Savings"] },
-  "MR.DIY": { category: "Home Improvement & Variety", area: 210, badge: "MR", tone: "yellow", logo: brandLogos["MR.DIY"] },
-  LandBank: { category: "Banking & Financial Services", area: 195, badge: "LB", tone: "blue", logo: brandLogos["LandBank"] },
-  AFPSLAI: { category: "Financial & Savings Association", area: 68, badge: "AF", tone: "teal", logo: brandLogos["AFPSLAI"] },
-  "LCTC Foundation, Inc.": { category: "Community & Education", area: 68, badge: "LC", tone: "blue", logo: brandLogos["LCTC Foundation, Inc."] },
-  "Robinsons Supermarket": { category: "Supermarket & Groceries", area: 210, badge: "RS", tone: "red", logo: brandLogos["Robinsons Supermarket"] },
-  DermaSure: { category: "Dermatology & Skin Clinic", area: 65, badge: "DS", tone: "teal" },
-  "Optical Clinic": { category: "Eyewear & Eye Care Clinic", area: 65, badge: "OC", tone: "teal" },
-  "BPO Company": { category: "Corporate / BPO Office", area: 195, badge: "BPO", tone: "blue" },
+  "7-Eleven": { category: "Convenience Store", area: 138.68, badge: "7", tone: "red", logo: brandLogos["7-Eleven"] },
+  "Rose Pharmacy": { category: "Pharmacy & Health", area: 138.68, badge: "R", tone: "rose", logo: brandLogos["Rose Pharmacy"] },
+  "Celebrity Optical": { category: "Eyewear & Eye Care Clinic", area: 69.34, badge: "CO", tone: "teal" },
+  Northmed: { category: "Renal Dialysis & Medical Care", area: 208.02, badge: "NM", tone: "teal" },
+  "Palawan Pawnshop": { category: "Remittance, Pawn & Money Transfer", area: 69.34, badge: "P", tone: "yellow", logo: brandLogos["Palawan Pawnshop"] },
+  "Nuat Thai": { category: "Foot & Body Massage Wellness", area: 56, badge: "NT", tone: "teal", logo: brandLogos["Nuat Thai"] },
+  "Sun Savings": { category: "Bank & Consumer Finance", area: 63.9, badge: "SUN", tone: "sun", logo: brandLogos["Sun Savings"] },
+  "MR.DIY": { category: "Home Improvement & Variety", area: 362, badge: "MR", tone: "yellow", logo: brandLogos["MR.DIY"] },
+  LandBank: { category: "Banking & Financial Services", area: 208.02, badge: "LB", tone: "blue", logo: brandLogos["LandBank"] },
+  AFPSLAI: { category: "Financial & Savings Association", area: 62, badge: "AF", tone: "teal", logo: brandLogos["AFPSLAI"] },
+  "LCTC Foundation, Inc.": { category: "Community & Education", area: 52, badge: "LC", tone: "blue", logo: brandLogos["LCTC Foundation, Inc."] },
+  "Robinsons Supermarket": { category: "Supermarket & Groceries", area: 255.6, badge: "RS", tone: "red", logo: brandLogos["Robinsons Supermarket"] },
+  Asialink: { category: "Finance & Lending Office", area: 54, badge: "AL", tone: "blue" },
+  Proweaver: { category: "BPO & Web Design Office", area: 138.68, badge: "PW", tone: "blue" },
+  "Katipunan Bank": { category: "Banking & Financial Services", area: 58.27, badge: "KB", tone: "blue" },
+  "AI Dental Clinic": { category: "Dental & Oral Care Clinic", area: 65, badge: "AD", tone: "teal" },
+  "P-Planet Play House": { category: "Family Indoor Playground", area: 60, badge: "PP", tone: "green" },
 };
 
-// (2026-07-13) Added Google branch hours, descriptions & photos for store modal
+// (2026-07-13) Added official tenant phone, email & Facebook per tenant page
 type BranchProfile = {
   hours: string;
   days: string;
+  phone?: string;
+  landline?: string;
+  email?: string;
+  facebook?: string;
+  tagline: string;
   description: string;
+  story: string[];
+  highlights: string[];
+  visitNote: string;
   photo: string;
   mapsQuery: string;
 };
@@ -186,93 +207,344 @@ const branchProfiles: Record<string, BranchProfile> = {
   "7-Eleven": {
     hours: "Open 24 Hours",
     days: "Monday – Sunday",
+    phone: "0905 405 5280",
+    email: "leponelizabeth@gmail.com",
+    facebook: "Erizabesu Lepon",
+    tagline: "Round-the-clock convenience at the Taytayan Highway corner of Bogo City Centrum.",
     description: "24/7 convenience store at the Building 1 highway corner offering fresh snacks, beverages, bills payment, and everyday essentials.",
+    story: [
+      "Positioned right at the front corner of Building 1 facing Taytayan Highway, 7-Eleven serves commuters, Bogo residents, and late-night travelers around the clock.",
+      "Whether you need a quick morning coffee, ready-to-eat meals, CLiQQ bills payment, or e-wallet cash-in, this flagship two-unit branch keeps daily essentials accessible 24 hours a day."
+    ],
+    highlights: [
+      "24/7 fresh meals, City Blends coffee, Slurpee, and cold beverages",
+      "CLiQQ kiosk for bills payment, mobile load, and e-wallet top-ups",
+      "Direct highway visibility with quick stop-and-go parking access"
+    ],
+    visitNote: "Located at the front-left corner of Building 1 Ground Floor right beside the Exit lane.",
     photo: "./images/centrum-corner-7eleven.jpg",
     mapsQuery: "7-Eleven Bogo City Centrum Taytayan Bogo City Cebu",
   },
   "Rose Pharmacy": {
     hours: "8:00 AM – 8:00 PM",
     days: "Monday – Sunday",
+    phone: "0908 893 5148",
+    landline: "(032) 254-5108",
+    facebook: "Centrum Rpi Bogo",
+    tagline: "Trusted Visayas pharmacy offering complete medicines, call & pick-up ordering, and everyday health essentials.",
     description: "Trusted Philippine drugstore at Building 1 Ground Floor offering prescription medicines, OTC healthcare, and personal care items.",
+    story: [
+      "Rose Pharmacy brings decades of reliable pharmaceutical care to Bogo City Centrum's Ground Floor retail strip. Occupying two spacious units, the branch provides well-stocked prescription fulfillment, call-and-pick-up ordering, and friendly pharmacist guidance.",
+      "Families visiting Bogo City Centrum for groceries, banking, or clinic appointments can conveniently pick up maintenance medicines, vitamins, and personal care items in one stop."
+    ],
+    highlights: [
+      "Full prescription and over-the-counter medicine counter",
+      "Call & Pick-Up ordering available via 0908 893 5148 or (032) 254-5108",
+      "Steps away from Celebrity Optical and central parking bays"
+    ],
+    visitNote: "Located on Building 1 Ground Floor directly below MR.DIY and beside Celebrity Optical.",
     photo: "./images/centrum-night.jpg",
     mapsQuery: "Rose Pharmacy Bogo City Centrum Taytayan Bogo City Cebu",
+  },
+  "Celebrity Optical": {
+    hours: "9:00 AM – 6:00 PM",
+    days: "Monday – Sunday",
+    phone: "0917 773 0233",
+    email: "celebrityoptical@gmail.com",
+    facebook: "CELEBRITY OPTICAL",
+    tagline: "Modern vision care, eye examinations, and stylish prescription eyewear in Northern Cebu.",
+    description: "Celebrity Optical clinic at Building 1 Ground Floor beside Rose Pharmacy offering eye exams, prescription glasses, and lenses.",
+    story: [
+      "Celebrity Optical makes professional vision testing and quality eyewear accessible right inside Bogo City Centrum. Situated beside Rose Pharmacy on Building 1 Ground Floor, the clinic welcomes students, professionals, and seniors for thorough eye checkups.",
+      "Visitors can browse contemporary frames, anti-radiation lenses, progressive eyeglasses, and contact lenses fitted with personalized optical guidance."
+    ],
+    highlights: [
+      "Comprehensive computerized eye examination and refraction",
+      "Wide collection of prescription frames, sunglasses, and coated lenses",
+      "Convenient ground-floor location beside Rose Pharmacy and CR & Stairs"
+    ],
+    visitNote: "Located at Unit BCC1 GF-06 on Building 1 Ground Floor, right next to Rose Pharmacy.",
+    photo: "./images/centrum-day-facade.jpg",
+    mapsQuery: "Celebrity Optical Bogo City Centrum Taytayan Bogo City Cebu",
+  },
+  Northmed: {
+    hours: "6:00 AM – 6:00 PM",
+    days: "Monday – Saturday",
+    phone: "0917 700 5065",
+    email: "northmed.bogocentrum@gmail.com",
+    facebook: "Northmed Bogo Centrum",
+    tagline: "Dedicated renal dialysis and specialized medical care serving Northern Cebu families.",
+    description: "Northmed Renal Dialysis Center occupies three ground-floor units beside LandBank in Building 1, offering accessible outpatient dialysis care.",
+    story: [
+      "Northmed Renal Dialysis Center is a vital healthcare anchor at Bogo City Centrum, spanning three connected Ground Floor units right beside LandBank. Designed for patient comfort and clinical reliability, the center eliminates long travel times for Northern Cebu dialysis patients.",
+      "With level ground-floor entry, wide shaded walkways, and direct central parking right outside the doors, patients and caregivers enjoy safe, stress-free drop-off and pickup."
+    ],
+    highlights: [
+      "Spacious three-unit outpatient renal dialysis facility",
+      "Easy ground-floor wheelchair and drop-off access from central parking",
+      "Near Rose Pharmacy, LandBank, and Palawan Pawnshop for family errands"
+    ],
+    visitNote: "Located on Building 1 Ground Floor directly between Palawan Pawnshop and LandBank.",
+    photo: "./images/centrum-day-facade.jpg",
+    mapsQuery: "Northmed Renal Dialysis Center Bogo City Centrum Taytayan Bogo City Cebu",
   },
   "MR.DIY": {
     hours: "9:00 AM – 7:00 PM",
     days: "Monday – Sunday",
+    phone: "0935 009 4416",
+    email: "rtm.balaworenntoy12@gmail.com",
+    tagline: "Always Low Prices across five expansive units of hardware, homeware, and everyday finds.",
     description: "Five-unit home improvement and variety anchor on Building 1 2nd Floor carrying hardware, household goods, stationery, and everyday finds.",
+    story: [
+      "Spanning five full units along the front half of Building 1's Second Floor, MR.DIY is Northern Cebu's go-to destination for affordable household essentials, tools, school supplies, electronics accessories, and home organization.",
+      "Its bright, wide-aisle layout sits directly above 7-Eleven and Rose Pharmacy, drawing steady daily foot traffic from homeowners, students, and local businesses across Bogo and neighboring towns."
+    ],
+    highlights: [
+      "Five-unit flagship floor carrying thousands of everyday items",
+      "Hardware, household goods, electrical, stationery, toys, and car accessories",
+      "Easy access from the Building 1 central staircase"
+    ],
+    visitNote: "Located on Building 1 Second Floor spanning Units BCC1 SF-01 to SF-05 above 7-Eleven and Rose Pharmacy.",
     photo: "./images/centrum-night.jpg",
     mapsQuery: "MR.DIY Bogo City Centrum Taytayan Bogo City Cebu",
   },
   LandBank: {
     hours: "8:30 AM – 4:00 PM (ATM 24/7)",
     days: "Monday – Friday",
+    phone: "0917 623 4020",
+    email: "lbpbogo7@gmail.com",
+    tagline: "Full-service Land Bank of the Philippines branch with 24/7 ATM convenience.",
     description: "Full-service Land Bank of the Philippines branch at Building 1 Ground Floor providing deposits, remittances, loans, and 24/7 ATM access.",
+    story: [
+      "As a premier government financial anchor at Bogo City Centrum, LandBank serves individuals, civil servants, agribusinesses, and enterprises throughout Northern Cebu.",
+      "Occupying four prime Ground Floor units at the rear wing of Building 1, the branch offers spacious tellering counters, account services, and round-the-clock ATM access right along the central parking plaza."
+    ],
+    highlights: [
+      "Full branch banking: deposits, withdrawals, loans, and government transactions",
+      "24/7 ATM kiosks accessible from the shaded ground-floor walkway",
+      "Ample central parking directly in front of the branch"
+    ],
+    visitNote: "Located on Building 1 Ground Floor beside Northmed Renal Dialysis Center.",
     photo: "./images/centrum-day-facade.jpg",
     mapsQuery: "LandBank Bogo City Centrum Taytayan Bogo City Cebu",
   },
   "Palawan Pawnshop": {
     hours: "8:00 AM – 5:30 PM",
     days: "Monday – Sunday",
+    phone: "0917 824 4643",
+    email: "cebubogo-chbogo@palawanpawnshop.com",
+    facebook: "Palawan Pawnshop - Palawan Express Pera Padala",
+    tagline: "Fast, reliable domestic remittances, pawning, bills payment, and money transfers.",
     description: "Palawan Pawnshop & Palawan Express Pera Padala branch offering fast domestic remittances, pawning, bills payment, and e-loading.",
+    story: [
+      "Palawan Pawnshop – Palawan Express Pera Padala delivers quick, affordable financial services on Building 1 Ground Floor. Customers rely on the branch daily for sending and receiving remittances, jewelry pawning, and paying utility bills.",
+      "Situated right beside Northmed and near LandBank, it anchors Bogo City Centrum's everyday financial convenience cluster."
+    ],
+    highlights: [
+      "Palawan Express Pera Padala domestic and international remittances",
+      "Trusted jewelry pawning, bills payment, and mobile e-loading",
+      "Convenient Ground Floor access facing the central parking lot"
+    ],
+    visitNote: "Located at Unit BCC1 GF-08 on Building 1 Ground Floor beside Northmed.",
     photo: "./images/centrum-day-facade.jpg",
     mapsQuery: "Palawan Pawnshop Bogo City Centrum Taytayan Bogo City Cebu",
   },
   "Robinsons Supermarket": {
     hours: "8:00 AM – 8:00 PM",
     days: "Monday – Sunday",
+    tagline: "Fresh produce, family groceries, and everyday wellness staples on Building 2 Ground Floor.",
     description: "Four-unit anchor grocery destination on Building 2 Ground Floor offering fresh produce, pantry staples, and household supplies.",
+    story: [
+      "Robinsons Supermarket anchors Building 2 Ground Floor right beside the main entrance of Bogo City Centrum. Spanning four wide units, the supermarket brings fresh meats, produce, pantry staples, and wellness-tagged groceries to Northern Cebu households.",
+      "Shoppers enjoy direct access from the main entrance parking lanes, making weekly family grocery runs smooth and comfortable."
+    ],
+    highlights: [
+      "Full-line fresh produce, meat, frozen goods, and pantry aisles",
+      "Go Rewards loyalty program and regular supermarket promotions",
+      "Direct frontage along the main entrance side of Building 2"
+    ],
+    visitNote: "Located at the front of Building 2 Ground Floor immediately beside the Main Entrance.",
     photo: "./images/centrum-day-facade.jpg",
-    mapsQuery: "Bogo City Centrum Taytayan Bogo City Cebu",
+    mapsQuery: "Robinsons Supermarket Bogo City Centrum Taytayan Bogo City Cebu",
   },
   "Sun Savings": {
     hours: "8:00 AM – 5:00 PM",
     days: "Monday – Friday",
+    phone: "0994 033 1591",
+    email: "mprebato@sunsavings.ph",
+    facebook: "Sun Savings Bank Bogo",
+    tagline: "Personalized community banking, savings accounts, and salary loans in Bogo City.",
     description: "Sun Savings Bank Bogo Branch-Lite Unit at Building 2 Ground Floor serving personal savings, salary loans, and business banking.",
+    story: [
+      "Sun Savings Bank brings approachable, Cebu-grown banking to Building 2 Ground Floor. Designed for teachers, employees, and local entrepreneurs, the branch-lite unit offers straightforward savings products and responsive loan assistance.",
+      "Its ground-floor location beside the Building 2 central stairwell makes quick banking visits effortless."
+    ],
+    highlights: [
+      "Personal savings accounts, time deposits, and salary loan programs",
+      "Friendly local banking specialists serving Northern Cebu",
+      "Ground-floor convenience next to Building 2 CR & Stairs"
+    ],
+    visitNote: "Located at Unit BCC2 GF-06 on Building 2 Ground Floor near the first stairwell.",
     photo: "./images/news-sunsavings.jpg",
     mapsQuery: "Sun Savings Bank Bogo City Centrum Taytayan Bogo City Cebu",
+  },
+  "Katipunan Bank": {
+    hours: "8:30 AM – 4:30 PM",
+    days: "Monday – Friday",
+    phone: "0949 884 5080",
+    email: "kbcbogo@gmail.com",
+    facebook: "Katipunan Banking Corporation",
+    tagline: "Dependable community banking, business financing, and savings services in Northern Cebu.",
+    description: "Katipunan Banking Corporation Bogo branch at Building 2 Ground Floor offering deposits, SME loans, and financial services.",
+    story: [
+      "Katipunan Banking Corporation strengthens Bogo City Centrum's growing financial corridor on Building 2 Ground Floor. Serving local businesses, families, and professionals, the branch provides responsive account services and accessible loan programs.",
+      "Positioned right past the Building 2 central stairwell, clients enjoy easy ground-floor access and spacious parking right outside."
+    ],
+    highlights: [
+      "Deposit accounts, microfinance, and SME business lending",
+      "Direct branch assistance at Bogo City Centrum",
+      "Convenient Building 2 Ground Floor location near Sun Savings Bank"
+    ],
+    visitNote: "Located at Unit BCC2 GF-08 on Building 2 Ground Floor right beside the first CR & Stairs.",
+    photo: "./images/centrum-day-facade.jpg",
+    mapsQuery: "Katipunan Bank Bogo City Centrum Taytayan Bogo City Cebu",
+  },
+  Proweaver: {
+    hours: "24/7 Corporate Operations",
+    days: "Monday – Sunday",
+    tagline: "Leading Cebu BPO and custom web design operations hub on Building 1 2nd Floor.",
+    description: "Proweaver Bogo branch on Building 1 2nd Floor delivering custom web design, digital services, and BPO career opportunities in Northern Cebu.",
+    story: [
+      "Proweaver brings world-class web design and BPO operations directly to Northern Cebu from its two-unit hub on Building 1 Second Floor. Local tech talent and creative professionals can build rewarding careers close to home without commuting to Metro Cebu.",
+      "Located right next to the Building 1 central staircase, team members enjoy easy access to 7-Eleven, Robinsons Supermarket, and dining stops right downstairs."
+    ],
+    highlights: [
+      "Two-unit BPO and custom web design operations center",
+      "Career opportunities for Northern Cebu tech and creative talent",
+      "Steps away from 24/7 convenience and highway transit"
+    ],
+    visitNote: "Located on Building 1 Second Floor immediately to the right of the first CR & Stairs.",
+    photo: "./images/centrum-day-facade.jpg",
+    mapsQuery: "Proweaver Bogo City Centrum Taytayan Bogo City Cebu",
+  },
+  Asialink: {
+    hours: "8:30 AM – 5:30 PM",
+    days: "Monday – Saturday",
+    phone: "0966 319 8519",
+    email: "kevinsam.fiel@asialinkfinance.com.ph",
+    facebook: "Kevis Sam Fiel",
+    tagline: "Accessible financing solutions and loan assistance on Building 1 2nd Floor.",
+    description: "Asialink Finance office on Building 1 2nd Floor providing business financing, vehicle loans, and financial services for Northern Cebu.",
+    story: [
+      "Asialink Finance Corporation supports Northern Cebu entrepreneurs, OFW families, and vehicle owners with fast, accessible loan solutions from its office on Building 1 Second Floor.",
+      "Its quiet, professional second-floor setting provides privacy and comfort for client consultations and loan processing."
+    ],
+    highlights: [
+      "Auto, truck, business, and personal financing services",
+      "Direct local representative support in Bogo City",
+      "Easily reached via the Building 1 central staircase"
+    ],
+    visitNote: "Located at Unit BCC1 SF-10B on Building 1 Second Floor beside Nuat Thai and LCTC Foundation.",
+    photo: "./images/centrum-day-facade.jpg",
+    mapsQuery: "Asialink Bogo City Centrum Taytayan Bogo City Cebu",
+  },
+  "AI Dental Clinic": {
+    hours: "9:00 AM – 6:00 PM",
+    days: "Monday – Saturday",
+    phone: "0917 773 3313",
+    facebook: "AI DENTAL",
+    tagline: "Modern dental checkups, preventive care, and smile treatments at Bogo City Centrum.",
+    description: "AI Dental Clinic on Building 1 2nd Floor offering general dentistry, oral prophylaxis, orthodontics, and family dental care.",
+    story: [
+      "AI Dental Clinic provides gentle, modern dental care in a clean second-floor clinic at Building 1. Serving families, students, and working professionals across Bogo City, the clinic offers routine checkups, cleanings, restorations, and cosmetic treatments.",
+      "Located right between Proweaver and AFPSLAI, patients enjoy a calm upstairs clinic environment with full Centrum parking downstairs."
+    ],
+    highlights: [
+      "Routine oral exams, prophylaxis, tooth fillings, and extractions",
+      "Orthodontic consultations and restorative dental care",
+      "Book appointments directly via 0917 773 3313 or AI DENTAL on Facebook"
+    ],
+    visitNote: "Located at Unit BCC1 SF-08 on Building 1 Second Floor beside Proweaver and AFPSLAI.",
+    photo: "./images/centrum-day-facade.jpg",
+    mapsQuery: "AI Dental Clinic Bogo City Centrum Taytayan Bogo City Cebu",
   },
   AFPSLAI: {
     hours: "8:00 AM – 5:00 PM",
     days: "Monday – Friday",
+    tagline: "Dedicated savings and loan services for uniformed personnel and their families.",
     description: "Armed Forces and Police Savings & Loan Association satellite office on Building 1 2nd Floor serving members across Northern Cebu.",
+    story: [
+      "AFPSLAI's Bogo City Centrum satellite office brings convenient member services closer to active and retired uniformed personnel and their beneficiaries across Northern Cebu.",
+      "Members can handle savings inquiries, loan applications, and account updates right in town without traveling south to Cebu City."
+    ],
+    highlights: [
+      "Official AFPSLAI member savings and loan assistance",
+      "Convenient Northern Cebu satellite location inside Building 1",
+      "Accessible central parking and shaded building walkways"
+    ],
+    visitNote: "Located at Unit BCC1 SF-09 on Building 1 Second Floor between AI Dental Clinic and Nuat Thai.",
     photo: "./images/news-afpslai.jpg",
     mapsQuery: "AFPSLAI Bogo City Centrum Taytayan Bogo City Cebu",
   },
   "Nuat Thai": {
     hours: "12:00 PM – 12:00 AM",
     days: "Monday – Sunday",
+    phone: "0967 189 8713",
+    email: "nuathaibogocitycentrum@gmail.com",
+    facebook: "NUAT THAI Bogo Centrum",
+    tagline: "Restorative Thai massage, foot reflexology, and aromatherapy wellness studio.",
     description: "Relaxing foot and body massage wellness studio on Building 1 2nd Floor offering traditional Thai massage and aromatherapy.",
+    story: [
+      "Nuat Thai Foot & Body Massage brings signature Thai relaxation and therapeutic bodywork to Building 1 Second Floor. Open from noon until midnight daily, it is the ideal place to unwind after work, errands, or long drives along the northern highway.",
+      "Trained therapists deliver soothing foot reflexology, traditional dry Thai massage, and warm aromatherapy oil sessions in a tranquil atmosphere."
+    ],
+    highlights: [
+      "Traditional Thai body massage, Swedish, and aromatherapy oil sessions",
+      "Foot reflexology, back massage, and ventosa wellness treatments",
+      "Open daily until 12:00 AM — book via 0967 189 8713"
+    ],
+    visitNote: "Located at Unit BCC1 SF-10 on Building 1 Second Floor beside AFPSLAI and Asialink.",
     photo: "./images/promo-lifestyle.jpg",
     mapsQuery: "Nuat Thai Bogo City Centrum Taytayan Bogo City Cebu",
-  },
-  DermaSure: {
-    hours: "9:00 AM – 6:00 PM",
-    days: "Monday – Saturday",
-    description: "DermaSure Medical Aesthetics and Wellness Center on Building 1 2nd Floor offering dermatological care and skin wellness treatments.",
-    photo: "./images/centrum-day-facade.jpg",
-    mapsQuery: "DermaSure Bogo City Centrum Taytayan Bogo City Cebu",
   },
   "LCTC Foundation, Inc.": {
     hours: "8:00 AM – 5:00 PM",
     days: "Monday – Friday",
+    tagline: "Community empowerment, educational outreach, and social programs in Northern Cebu.",
     description: "Community and educational foundation office located on Building 1 2nd Floor serving Northern Cebu outreach and programs.",
+    story: [
+      "LCTC Foundation, Inc. operates its community and educational outreach office on Building 1 Second Floor, coordinating scholarships, youth initiatives, and local civic programs across Bogo City and nearby municipalities.",
+      "Its accessible location inside Bogo City Centrum makes it easy for scholars, partners, and community members to visit."
+    ],
+    highlights: [
+      "Community development and educational scholarship coordination",
+      "Accessible second-floor office in Building 1",
+      "Close to public transit along Taytayan Highway"
+    ],
+    visitNote: "Located at Unit BCC1 SF-11 on Building 1 Second Floor beside Asialink and P-Planet Play House.",
     photo: "./images/news-lctc.jpg",
     mapsQuery: "LCTC Foundation Bogo City Centrum Taytayan Bogo City Cebu",
   },
-  "Optical Clinic": {
-    hours: "9:00 AM – 6:00 PM",
+  "P-Planet Play House": {
+    hours: "10:00 AM – 8:00 PM",
     days: "Monday – Sunday",
-    description: "Optical and eyewear clinic located on Building 1 Ground Floor beside Rose Pharmacy offering eye exams, prescription glasses, and lenses.",
-    photo: "./images/centrum-day-facade.jpg",
-    mapsQuery: "Optical Clinic Bogo City Centrum Taytayan Bogo City Cebu",
-  },
-  "BPO Company": {
-    hours: "24/7 Corporate Operations",
-    days: "Monday – Sunday",
-    description: "Corporate BPO and office operations hub located on Building 1 2nd Floor.",
-    photo: "./images/centrum-day-facade.jpg",
-    mapsQuery: "Bogo City Centrum Taytayan Bogo City Cebu",
+    phone: "0917 659 4440",
+    email: "playplanetbogo@gmail.com",
+    facebook: "Play Planet Indoor Playground",
+    tagline: "Colorful indoor playground and family play hub for kids at Bogo City Centrum.",
+    description: "P-Planet Play House on Building 1 2nd Floor provides a safe, vibrant indoor playground for children and families in Northern Cebu.",
+    story: [
+      "P-Planet Play House turns Bogo City Centrum into a joyful weekend and after-school destination for families. Located on Building 1 Second Floor right above LandBank, this indoor play house gives kids a clean, air-conditioned space to climb, explore, and play safely.",
+      "Parents can relax while children enjoy active play, or pair a visit with shopping at MR.DIY and Robinsons Supermarket."
+    ],
+    highlights: [
+      "Safe, air-conditioned indoor playground designed for young children",
+      "Great for weekend family visits and children's celebrations",
+      "Inquiries and bookings via 0917 659 4440 or Play Planet Indoor Playground"
+    ],
+    visitNote: "Located on Building 1 Second Floor above LandBank, right next to LCTC Foundation.",
+    photo: "./images/promo-community.jpg",
+    mapsQuery: "Play Planet Indoor Playground Bogo City Centrum Taytayan Bogo City Cebu",
   },
 };
 
@@ -406,7 +678,7 @@ export default function Home() {
   const [activeStoreLot, setActiveStoreLot] = useState<Lot | null>(null);
   const [menuOpen, setMenuOpen] = useState(false);
 
-  // (2026-07-13) Added context-aware inquiry modal state submitting to info@bainestdigital.com
+  // (2026-07-13) Added context-aware inquiry modal state submitting to bogocity.centrum@gmail.com
   const [inquiryModal, setInquiryModal] = useState<{ subject: string; unitLabel: string; message: string } | null>(null);
   const [inquiryForm, setInquiryForm] = useState({ name: "", business: "", email: "", phone: "", message: "" });
   const [inquirySubmitting, setInquirySubmitting] = useState(false);
@@ -618,7 +890,7 @@ export default function Home() {
       Message: inquiryForm.message,
     };
     try {
-      const response = await fetch("https://formsubmit.co/ajax/info@bainestdigital.com", {
+      const response = await fetch("https://formsubmit.co/ajax/bogocity.centrum@gmail.com", {
         method: "POST",
         headers: { "Content-Type": "application/json", Accept: "application/json" },
         body: JSON.stringify(payload),
@@ -639,7 +911,7 @@ export default function Home() {
         "",
         inquiryForm.message,
       ].join("\n");
-      window.location.href = `mailto:info@bainestdigital.com?subject=${encodeURIComponent(`Bogo City Centrum — ${inquiryModal.subject}`)}&body=${encodeURIComponent(mailtoBody)}`;
+      window.location.href = `mailto:bogocity.centrum@gmail.com?subject=${encodeURIComponent(`Bogo City Centrum — ${inquiryModal.subject}`)}&body=${encodeURIComponent(mailtoBody)}`;
       setInquiryModal(null);
     } finally {
       setInquirySubmitting(false);
@@ -1668,7 +1940,7 @@ export default function Home() {
                     onClick={() =>
                       openInquiry(
                         "Email Contact Inquiry",
-                        "Direct Message to info@bainestdigital.com",
+                        "Direct Message to bogocity.centrum@gmail.com",
                         "Hello Bogo City Centrum Team,\n\nI have a question regarding leasing and business spaces at Bogo City Centrum."
                       )
                     }
@@ -1676,7 +1948,7 @@ export default function Home() {
                     <div className="contact-icon"><Mail size={18} /></div>
                     <div className="contact-detail-body">
                       <span className="contact-role-tag">Send a Direct Message</span>
-                      <strong>info@bainestdigital.com</strong>
+                      <strong>bogocity.centrum@gmail.com</strong>
                     </div>
                     <span className="contact-card-arrow"><ArrowRight size={15} /></span>
                   </button>
@@ -1770,12 +2042,12 @@ export default function Home() {
               onClick={() =>
                 openInquiry(
                   "Email Inquiry",
-                  "Direct Message to info@bainestdigital.com",
+                  "Direct Message to bogocity.centrum@gmail.com",
                   "Hello Bogo City Centrum Team,\n\nI would like to inquire about commercial leasing at Bogo City Centrum."
                 )
               }
             >
-              <Mail size={14} /> info@bainestdigital.com
+              <Mail size={14} /> bogocity.centrum@gmail.com
             </button>
             <p className="footer-contact-line"><MapPin size={14} /> Taytayan, Bogo City, Cebu</p>
             {/* (2026-07-13) Hide footer Brand Studio button from public, was visible */}
@@ -1801,83 +2073,240 @@ export default function Home() {
         </div>
       </footer>
 
-      {/* (2026-07-13) Business detail modal with logo, branch photo, hours & Google Maps */}
+      {/* (2026-07-13) Full-screen tenant blog page overlay, replaced compact store modal */}
       {activeStoreLot && (() => {
         const profile = branchProfiles[activeStoreLot.brand] ?? {
           hours: "9:00 AM – 6:00 PM",
           days: "Monday – Sunday",
+          tagline: `Discover ${activeStoreLot.brand} at Bogo City Centrum.`,
           description: `${activeStoreLot.brand} located at ${activeStoreLot.building}, ${activeStoreLot.floor === "Ground Floor" ? "1st Floor" : "2nd Floor"}, Bogo City Centrum.`,
+          story: [
+            `${activeStoreLot.brand} is part of Bogo City Centrum's growing retail and service community in Taytayan, Bogo City, Cebu.`,
+          ],
+          highlights: [
+            `${activeStoreLot.category} serving Northern Cebu`,
+            `Located at ${activeStoreLot.building}, ${activeStoreLot.floor === "Ground Floor" ? "Ground Floor" : "Second Floor"}`,
+            "Convenient central parking directly in front of the building",
+          ],
+          visitNote: `Located at Unit ${activeStoreLot.id} inside Bogo City Centrum, Taytayan, Bogo City, Cebu.`,
           photo: "./images/centrum-day-facade.jpg",
           mapsQuery: `${activeStoreLot.brand} Bogo City Centrum Taytayan Bogo City Cebu`,
         };
+        const floorPeers = leasableLots.filter(
+          l =>
+            l.status === "occupied" &&
+            l.building === activeStoreLot.building &&
+            l.floor === activeStoreLot.floor &&
+            l.id !== activeStoreLot.id
+        );
         return (
-          <div className="store-modal-backdrop" role="dialog" aria-modal="true" aria-label={activeStoreLot.brand} onClick={() => setActiveStoreLot(null)}>
-            <div className="store-modal-card" onClick={event => event.stopPropagation()}>
-              <div className="store-modal-photo">
-                <img src={profile.photo} alt={`${activeStoreLot.brand} branch at Bogo City Centrum`} />
-                <button type="button" className="store-modal-close" aria-label="Close store details" onClick={() => setActiveStoreLot(null)}>
+          <div className="tenant-page-overlay" role="dialog" aria-modal="true" aria-label={activeStoreLot.brand}>
+            <div className="tenant-page-topbar">
+              <div className="container tenant-topbar-inner">
+                <button
+                  type="button"
+                  className="tenant-back-btn"
+                  onClick={() => setActiveStoreLot(null)}
+                >
+                  <ArrowLeft size={16} /> Back to Bogo City Centrum
+                </button>
+                <span className="tenant-topbar-crumb">
+                  {activeStoreLot.building} · {activeStoreLot.floor === "Ground Floor" ? "1st Floor" : "2nd Floor"} · Unit {activeStoreLot.id}
+                </span>
+                <button
+                  type="button"
+                  className="tenant-topbar-close"
+                  aria-label="Close tenant page"
+                  onClick={() => setActiveStoreLot(null)}
+                >
                   <X size={18} />
                 </button>
-                <span className="store-modal-floor-tag">
-                  {activeStoreLot.building} · {activeStoreLot.floor === "Ground Floor" ? "1st Floor" : "2nd Floor"}
-                </span>
               </div>
-              <div className="store-modal-body">
-                <div className="store-modal-head">
-                  {activeStoreLot.logo ? (
-                    <div className="store-modal-logo">
-                      <img src={activeStoreLot.logo} alt={`${activeStoreLot.brand} logo`} />
+            </div>
+
+            <div className="tenant-page-scroll">
+              <header className="tenant-page-hero">
+                <img src={profile.photo} alt={`${activeStoreLot.brand} at Bogo City Centrum`} />
+                <div className="tenant-hero-scrim" />
+                <div className="container tenant-hero-inner">
+                  <div className="tenant-hero-brand-row">
+                    {activeStoreLot.logo ? (
+                      <div className="tenant-hero-logo">
+                        <img src={activeStoreLot.logo} alt={`${activeStoreLot.brand} logo`} />
+                      </div>
+                    ) : (
+                      <div className="tenant-hero-logo tenant-hero-logo-fallback">
+                        <Store size={26} />
+                      </div>
+                    )}
+                    <div>
+                      <span className="tenant-hero-pill">
+                        {activeStoreLot.category} · {activeStoreLot.building}
+                      </span>
+                      <h1>{activeStoreLot.brand}</h1>
+                      <p className="tenant-hero-tagline">{profile.tagline}</p>
                     </div>
-                  ) : (
-                    <div className="store-modal-logo store-modal-logo-fallback">
-                      <Store size={22} />
+                  </div>
+                </div>
+              </header>
+
+              <main className="container tenant-page-grid">
+                <article className="tenant-article-body">
+                  <div className="tenant-article-meta">
+                    <span><Clock size={14} /> {profile.hours}</span>
+                    <span><MapPin size={14} /> Unit {activeStoreLot.id} ({activeStoreLot.units} {activeStoreLot.units === 1 ? "Unit" : "Units"})</span>
+                    <span><Building2 size={14} /> {activeStoreLot.building} · {activeStoreLot.floor === "Ground Floor" ? "Ground Floor" : "2nd Floor"}</span>
+                  </div>
+
+                  <h2>About {activeStoreLot.brand}</h2>
+                  {profile.story.map((para, idx) => (
+                    <p key={idx} className="tenant-story-para">{para}</p>
+                  ))}
+
+                  <h3>What You&apos;ll Find Here</h3>
+                  <ul className="tenant-highlights-list">
+                    {profile.highlights.map((item, idx) => (
+                      <li key={idx}>
+                        <Check size={15} />
+                        <span>{item}</span>
+                      </li>
+                    ))}
+                  </ul>
+
+                  <div className="tenant-visit-callout">
+                    <h4>How to Find Us Inside Bogo City Centrum</h4>
+                    <p>{profile.visitNote}</p>
+                  </div>
+                </article>
+
+                <aside className="tenant-article-sidebar">
+                  <div className="tenant-sidebar-card">
+                    <h4>Branch Information</h4>
+                    <div className="tenant-info-list">
+                      <div className="tenant-info-row">
+                        <Clock size={16} />
+                        <div>
+                          <strong>{profile.hours}</strong>
+                          <span>{profile.days}</span>
+                        </div>
+                      </div>
+                      <div className="tenant-info-row">
+                        <MapPin size={16} />
+                        <div>
+                          <strong>Unit {activeStoreLot.id}</strong>
+                          <span>{activeStoreLot.building} · {activeStoreLot.floor === "Ground Floor" ? "1st Floor" : "2nd Floor"}</span>
+                        </div>
+                      </div>
+                      <div className="tenant-info-row">
+                        <Store size={16} />
+                        <div>
+                          <strong>{activeStoreLot.units} {activeStoreLot.units === 1 ? "Commercial Unit" : "Commercial Units"}</strong>
+                          <span>Approx. {activeStoreLot.area} sqm · {activeStoreLot.category}</span>
+                        </div>
+                      </div>
+                      {/* (2026-07-13) Render official tenant phone, email & Facebook links on page */}
+                      {profile.phone && (
+                        <div className="tenant-info-row">
+                          <Phone size={16} />
+                          <div>
+                            <strong>
+                              <a className="tenant-contact-link" href={`tel:${profile.phone.replace(/\s+/g, "")}`}>
+                                {profile.phone}
+                              </a>
+                            </strong>
+                            <span>{profile.landline ? `Landline: ${profile.landline}` : "Direct Contact Number"}</span>
+                          </div>
+                        </div>
+                      )}
+                      {profile.email && (
+                        <div className="tenant-info-row">
+                          <Mail size={16} />
+                          <div>
+                            <strong>
+                              <a className="tenant-contact-link" href={`mailto:${profile.email}`}>
+                                {profile.email}
+                              </a>
+                            </strong>
+                            <span>Official Email</span>
+                          </div>
+                        </div>
+                      )}
+                      {profile.facebook && (
+                        <div className="tenant-info-row">
+                          <Globe size={16} />
+                          <div>
+                            <strong>
+                              <a
+                                className="tenant-contact-link"
+                                href={`https://www.facebook.com/search/top?q=${encodeURIComponent(profile.facebook)}`}
+                                target="_blank"
+                                rel="noreferrer"
+                              >
+                                {profile.facebook}
+                              </a>
+                            </strong>
+                            <span>Facebook Page</span>
+                          </div>
+                        </div>
+                      )}
+                    </div>
+
+                    <div className="tenant-sidebar-actions">
+                      <a
+                        className="accent-button tenant-full-btn"
+                        href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(profile.mapsQuery)}`}
+                        target="_blank"
+                        rel="noreferrer"
+                      >
+                        Get Directions on Google Maps <ExternalLink size={15} />
+                      </a>
+                      <button
+                        type="button"
+                        className="tenant-secondary-btn"
+                        onClick={() => {
+                          const brandName = activeStoreLot.brand;
+                          setActiveStoreLot(null);
+                          openInquiry(
+                            `Inquiry Regarding ${brandName}`,
+                            `${brandName} · ${activeStoreLot.building}`,
+                            `Hello Bogo City Centrum Team,\n\nI am reaching out regarding ${brandName} (${activeStoreLot.building}, Unit ${activeStoreLot.id}) at Bogo City Centrum.`
+                          );
+                        }}
+                      >
+                        <Mail size={15} /> Contact Centrum Desk
+                      </button>
+                    </div>
+                  </div>
+
+                  {floorPeers.length > 0 && (
+                    <div className="tenant-sidebar-card">
+                      <h4>More on {activeStoreLot.building} · {activeStoreLot.floor === "Ground Floor" ? "1st Floor" : "2nd Floor"}</h4>
+                      <div className="tenant-nearby-list">
+                        {floorPeers.map(peer => (
+                          <button
+                            key={peer.id}
+                            type="button"
+                            className="tenant-nearby-btn"
+                            onClick={() => setActiveStoreLot(peer)}
+                          >
+                            <div>
+                              <strong>{peer.brand}</strong>
+                              <span>{peer.category}</span>
+                            </div>
+                            <ArrowRight size={14} />
+                          </button>
+                        ))}
+                      </div>
                     </div>
                   )}
-                  <div>
-                    <h3>{activeStoreLot.brand}</h3>
-                    <p>{activeStoreLot.category}</p>
-                  </div>
-                </div>
-
-                <p className="store-modal-desc">{profile.description}</p>
-
-                <div className="store-modal-meta-grid">
-                  <div className="store-meta-item">
-                    <Clock size={16} />
-                    <div>
-                      <strong>{profile.hours}</strong>
-                      <span>{profile.days}</span>
-                    </div>
-                  </div>
-                  <div className="store-meta-item">
-                    <MapPin size={16} />
-                    <div>
-                      <strong>Unit {activeStoreLot.id} ({activeStoreLot.units} {activeStoreLot.units === 1 ? "Unit" : "Units"})</strong>
-                      <span>Bogo City Centrum, Taytayan</span>
-                    </div>
-                  </div>
-                </div>
-
-                <div className="store-modal-actions">
-                  <a
-                    className="accent-button store-maps-link"
-                    href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(profile.mapsQuery)}`}
-                    target="_blank"
-                    rel="noreferrer"
-                  >
-                    Open in Google Maps <ExternalLink size={15} />
-                  </a>
-                  <button type="button" className="store-close-secondary" onClick={() => setActiveStoreLot(null)}>
-                    Close
-                  </button>
-                </div>
-              </div>
+                </aside>
+              </main>
             </div>
           </div>
         );
       })()}
 
-      {/* (2026-07-13) Context-aware Contact & Leasing Inquiry Modal submitting to info@bainestdigital.com */}
+      {/* (2026-07-13) Context-aware Contact & Leasing Inquiry Modal submitting to bogocity.centrum@gmail.com */}
       {inquiryModal && (
         <div
           className="store-modal-backdrop"
@@ -1962,7 +2391,7 @@ export default function Home() {
 
               <div className="inquiry-form-footer">
                 <span className="inquiry-recipient-note">
-                  Sends to info@bainestdigital.com · Call Leasing: +63 975 818 7101
+                  Sends to bogocity.centrum@gmail.com · Call Leasing: +63 975 818 7101
                 </span>
                 <div className="inquiry-form-actions">
                   <button type="button" className="store-close-secondary" onClick={() => setInquiryModal(null)}>
@@ -1980,7 +2409,7 @@ export default function Home() {
 
       {inquirySent && (
         <div className="toast" role="status">
-          <Check size={16} /> Inquiry sent to info@bainestdigital.com — our team will reply shortly.
+          <Check size={16} /> Inquiry sent to bogocity.centrum@gmail.com — our team will reply shortly.
         </div>
       )}
     </div>
