@@ -354,11 +354,6 @@ input {
   color: #62c943;
 }
 
-/* (2026-07-13) Scaled hero tagline 10% smaller, was 100% h1 size */
-.hero-tagline-scaled {
-  font-size: 0.9em;
-}
-
 .hero-subtitle {
   margin: 18px 0 28px;
   font-size: 16px;
